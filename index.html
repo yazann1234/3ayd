@@ -584,13 +584,22 @@ function saveOpenDays(set){ localStorage.setItem(LS_OPEN_DAYS, JSON.stringify([.
 let checkedSet = getChecked();
 
 /* ========================= RENDER MAIN GRIDS ========================= */
+function escAttr(str){
+  return String(str)
+    .replace(/&/g,"&amp;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
 function cardHtml(v){
   const watched = checkedSet.has(v.id) ? "watched" : "";
   return `
   <div class="card reveal ${watched}" data-vid="${v.id}">
     <div class="watched-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg></div>
-    <div class="thumb" onclick="openModal('${v.yt}', ${JSON.stringify(v.title)})">
-      <img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" loading="lazy" alt="${v.title}">
+    <div class="thumb play-trigger" data-yt="${v.yt}" data-title="${escAttr(v.title)}">
+      <img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" loading="lazy" alt="${escAttr(v.title)}">
       <div class="play"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
     </div>
     <div class="body">
@@ -624,6 +633,17 @@ function closeModal(){
 }
 document.getElementById("modalClose").addEventListener("click", closeModal);
 modal.addEventListener("click", e=>{ if(e.target===modal) closeModal(); });
+
+/* delegated click handling for every "play" trigger on the page (cards + schedule rows),
+   works even after sections are re-rendered dynamically */
+document.addEventListener("click", (e)=>{
+  const trigger = e.target.closest(".play-trigger");
+  if(!trigger) return;
+  e.preventDefault();
+  const yt = trigger.getAttribute("data-yt");
+  const title = trigger.getAttribute("data-title") || "";
+  if(yt) openModal(yt, title);
+});
 
 /* ========================= NAV ========================= */
 const navEl = document.getElementById("mainNav");
@@ -801,7 +821,7 @@ function renderMySchedule(){
         </div>
         <span class="vlabel">${v.title}</span>
         <span class="vsec">${v.section}</span>
-        <a href="javascript:void(0)" onclick="openModal('${v.yt}', ${JSON.stringify(v.title)})">مشاهدة ▶</a>
+        <a href="javascript:void(0)" class="play-trigger" data-yt="${v.yt}" data-title="${escAttr(v.title)}">مشاهدة ▶</a>
       </div>`;
     }).join("");
     const pct = Math.round(dayProgressFrac(day)*100);
