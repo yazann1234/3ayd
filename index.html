@@ -816,6 +816,7 @@ const SECTIONS = [
   {key:"readingModels", data:readingModels, grid:"grid-reading-models"},
   {key:"listening", data:listening, grid:"grid-listening"}
 ];
+const SECTION_LABELS = {grammarLectures:"محاضرات القواعد", grammarModels:"حلول نماذج القواعد", readingLectures:"محاضرات الريدنق", readingModels:"حلول نماذج الريدنق", listening:"محاضرات الليسننق"};
 
 const MOTIVATIONAL = [
   "ما شاء الله! يوم كامل بالإنجاز — استمر هكذا وستصل 🌟",
@@ -1247,13 +1248,11 @@ function computeStreak(daySet){
 }
 
 /* ========================= DASHBOARD ========================= */
-const SECTION_LABELS = {grammarLectures:"محاضرات القواعد", grammarModels:"حلول نماذج القواعد", readingLectures:"محاضرات الريدنق", readingModels:"حلول نماذج الريدنق", listening:"محاضرات الليسننق"};
-let dashRingLen = null;
 function renderDashboard(){
   const pct = overallCompletion();
   const ring = document.getElementById("dashRingFill");
   if(ring){
-    if(dashRingLen===null) dashRingLen = 2*Math.PI*52;
+    const dashRingLen = 2*Math.PI*52;
     ring.setAttribute("stroke-dasharray", dashRingLen);
     ring.style.strokeDashoffset = dashRingLen - dashRingLen*pct;
   }
