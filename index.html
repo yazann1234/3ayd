@@ -56,33 +56,190 @@ button{font-family:inherit;cursor:pointer;border:none;}
 nav{
   position:fixed;top:0;right:0;left:0;z-index:100;
   display:flex;align-items:center;justify-content:space-between;
-  padding:16px 5vw;
+  padding:10px 5vw;
   backdrop-filter:blur(16px);
   background:rgba(10,15,30,0.55);
   border-bottom:1px solid var(--border-soft);
   transition:padding .3s ease, background .3s ease;
+  gap:10px;
 }
-nav.shrink{padding:10px 5vw;background:rgba(10,15,30,0.85);}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;letter-spacing:.5px;}
+nav.shrink{padding:8px 5vw;background:rgba(10,15,30,0.85);}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.2rem;letter-spacing:.5px;flex-shrink:0;}
 .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);}
-.nav-links{display:flex;gap:6px;align-items:center;}
+
+.nav-links{
+  display:flex;
+  gap:4px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  flex:1;
+}
 .nav-links a{
-  padding:9px 16px;border-radius:999px;font-size:.92rem;color:var(--text-dim);
-  transition:all .25s ease;white-space:nowrap;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.85rem;
+  color:var(--text-dim);
+  transition:all .25s ease;
+  white-space:nowrap;
 }
 .nav-links a:hover{color:var(--text);background:var(--surface-2);}
 .nav-links a.hot{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1200;font-weight:700;}
 .nav-links a.hot:hover{filter:brightness(1.08);}
+
+.dropdown{position:relative;display:inline-block;}
+.dropdown > a{cursor:default;}
+.dropdown-content{
+  display:none;
+  position:absolute;
+  top:100%;
+  right:0;
+  background:var(--bg-2);
+  min-width:180px;
+  box-shadow:0 8px 16px 0 rgba(0,0,0,0.2);
+  border-radius:12px;
+  border:1px solid var(--border);
+  padding:8px 0;
+  z-index:1;
+  flex-direction:column;
+}
+.dropdown-content a{
+  padding:10px 16px;
+  display:block;
+  color:var(--text-dim);
+  font-size:.85rem;
+  border-radius:0;
+  text-align:right;
+  white-space:nowrap;
+}
+.dropdown-content a:hover{background-color:var(--surface-2);color:var(--text);}
+.dropdown:hover .dropdown-content{display:flex;}
+
 #nav-my-schedule{display:none;}
 #nav-my-schedule.show{display:inline-block;}
-.mini-ring{position:relative;width:34px;height:34px;}
+
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.mini-ring{position:relative;width:30px;height:30px;}
 .mini-ring svg{transform:rotate(-90deg);}
 .mini-ring circle{fill:none;stroke-width:4;}
 .mini-ring .track{stroke:var(--surface-2);}
 .mini-ring .fill{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
 .mini-ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:var(--gold);}
-.burger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;}
-.burger span{width:24px;height:2px;background:var(--text);border-radius:2px;}
+
+.burger{
+  display:none;
+  flex-direction:column;
+  gap:4px;
+  background:none;
+  padding:4px;
+}
+.burger span{width:22px;height:2px;background:var(--text);border-radius:2px;}
+
+.nav-xp-badge{
+  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:6px 12px 6px 6px;cursor:pointer;transition:all .2s ease;
+}
+.nav-xp-badge:hover{background:var(--surface-2);transform:translateY(-1px);}
+.nav-xp-level-chip{
+  width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:.78rem;color:#1a1200;flex:0 0 auto;
+}
+.nav-xp-text{display:flex;flex-direction:column;line-height:1.15;}
+.nav-xp-title{font-size:.72rem;font-weight:800;color:var(--gold-2);}
+.nav-xp-num{font-size:.66rem;color:var(--text-dim-2);}
+
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border-soft);
+  color:var(--text-dim);font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--gold-2);transform:rotate(35deg);}
+
+@media (max-width:1100px){
+  .nav-links a:not(.hot):not(.dropdown > a){display:none;}
+  .dropdown-content{display:none !important;}
+  .dropdown > a{display:inline-block !important;}
+  .dropdown:hover .dropdown-content{display:none !important;}
+  .nav-links{flex-wrap:nowrap;justify-content:flex-end;}
+  .dropdown{display:inline-block;}
+  .dropdown > a{display:inline-block;}
+  .nav-links .dropdown-content{
+    display:none;
+    position:fixed;
+    top:60px;
+    right:5vw;
+    background:var(--bg-2);
+    min-width:200px;
+    box-shadow:0 8px 16px 0 rgba(0,0,0,0.2);
+    border-radius:12px;
+    border:1px solid var(--border);
+    padding:8px 0;
+    z-index:999;
+    flex-direction:column;
+  }
+  .nav-links .dropdown-content a{display:block;padding:12px 20px;border-radius:0;}
+  .nav-links .dropdown-content.open{display:flex;}
+}
+
+@media (max-width:820px){
+  .nav-links{
+    position:fixed;
+    top:58px;
+    right:0;
+    left:0;
+    background:rgba(10,15,30,0.97);
+    flex-direction:column;
+    padding:16px 6vw;
+    gap:6px;
+    transform:translateY(-140%);
+    transition:transform .35s ease;
+    border-bottom:1px solid var(--border-soft);
+    flex-wrap:nowrap;
+    align-items:stretch;
+    justify-content:flex-start;
+    overflow-y:auto;
+    max-height:80vh;
+  }
+  .nav-links.open{transform:translateY(0);}
+  .nav-links a{width:100%;text-align:center;padding:10px 16px;font-size:1rem;}
+  .nav-links .dropdown{display:block;width:100%;}
+  .nav-links .dropdown > a{display:block;width:100%;text-align:center;padding:10px 16px;}
+  .nav-links .dropdown-content{
+    position:static;
+    box-shadow:none;
+    border:none;
+    background:transparent;
+    padding:0;
+    margin-top:4px;
+    display:none;
+    width:100%;
+    border-radius:0;
+  }
+  .nav-links .dropdown-content.open{
+    display:flex;
+    background:rgba(255,255,255,0.05);
+    border-radius:12px;
+  }
+  .nav-links .dropdown-content a{padding:8px 20px;font-size:.9rem;text-align:center;border-radius:0;}
+  .burger{display:flex;}
+  .nav-actions .mini-ring, .nav-actions .nav-xp-badge{display:none;}
+  .nav-actions .icon-btn{width:34px;height:34px;font-size:.9rem;}
+}
+
+@media (max-width:480px){
+  nav{padding:6px 4vw;}
+  .brand{font-size:1rem;}
+  .brand .dot{width:8px;height:8px;}
+  .nav-actions .icon-btn{width:30px;height:30px;font-size:.8rem;}
+  .nav-actions .nav-xp-badge{padding:4px 8px;}
+  .nav-actions .nav-xp-level-chip{width:22px;height:22px;font-size:.6rem;}
+}
 
 /* ---------- hero ---------- */
 .hero{
@@ -109,6 +266,8 @@ nav.shrink{padding:10px 5vw;background:rgba(10,15,30,0.85);}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(232,181,77,0.35);}
 .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border-soft);}
 .btn-ghost:hover{transform:translateY(-3px);background:var(--surface-2);}
+.btn-continue{background:var(--surface);border:1px solid var(--border);color:var(--gold-2);}
+.btn-continue:hover{transform:translateY(-3px);background:var(--surface-2);}
 
 .stats-row{display:flex;gap:0;flex-wrap:wrap;justify-content:center;margin-bottom:64px;border:1px solid var(--border-soft);border-radius:20px;overflow:hidden;background:rgba(255,255,255,0.015);}
 .stat{padding:22px 34px;text-align:center;border-left:1px solid var(--border-soft);}
@@ -116,7 +275,6 @@ nav.shrink{padding:10px 5vw;background:rgba(10,15,30,0.85);}
 .stat-num{font-size:2.1rem;font-weight:900;color:var(--gold-2);}
 .stat-label{font-size:.82rem;color:var(--text-dim);margin-top:4px;}
 
-/* signature journey path */
 .journey{width:100%;max-width:820px;}
 .journey svg{width:100%;height:auto;overflow:visible;}
 .journey-label{font-size:.78rem;color:var(--text-dim);margin-top:10px;text-align:center;}
@@ -161,6 +319,18 @@ nav.shrink{padding:10px 5vw;background:rgba(10,15,30,0.85);}
 .card.watched .watched-badge{display:flex;}
 .watched-badge svg{width:14px;height:14px;fill:#04241f;}
 .card.watched .thumb img{filter:brightness(.65) saturate(.8);}
+
+.fav-star{
+  position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;z-index:3;
+  background:rgba(10,15,30,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:rgba(255,255,255,0.55);transition:all .2s ease;
+}
+.fav-star:hover{background:rgba(10,15,30,0.8);transform:scale(1.12);}
+.fav-star.on{color:var(--gold);text-shadow:0 0 10px rgba(232,181,77,0.6);}
+
+.sec-progress{max-width:340px;margin:16px auto 0;}
+.sec-progress-text{font-size:.78rem;color:var(--text-dim-2);margin-bottom:6px;}
+.sec-progress .bar-track{height:6px;}
 
 /* ---------- AI schedule generator ---------- */
 .gen-box{
@@ -318,7 +488,6 @@ body.splash-lock{overflow:hidden;height:100vh;}
   opacity:0;animation:splashFadeUp .6s ease forwards 3.1s;text-decoration:underline;
 }
 
-/* ---------- hero grand entrance (plays once splash closes) ---------- */
 body.splash-lock .hero-in{opacity:0;}
 body:not(.splash-lock) .hero-in{
   opacity:0;transform:translateY(26px) scale(.98);
@@ -330,7 +499,7 @@ body:not(.splash-lock) .hero-in{
 .scroll-progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:101;background:transparent;}
 .scroll-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .1s linear;}
 
-/* ---------- nav search + icon button ---------- */
+/* ---------- nav search ---------- */
 .nav-search{
   display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-soft);
   border-radius:999px;padding:8px 14px;color:var(--text-dim-2);transition:border-color .2s ease;
@@ -340,11 +509,7 @@ body:not(.splash-lock) .hero-in{
 .nav-search input:focus{outline:none;}
 .nav-search input::placeholder{color:var(--text-dim-2);}
 .nav-search-count{font-size:.72rem;color:var(--gold-2);white-space:nowrap;}
-.icon-btn{
-  width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border-soft);
-  color:var(--text-dim);font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease;
-}
-.icon-btn:hover{background:var(--surface-2);color:var(--gold-2);transform:rotate(35deg);}
+
 @media (max-width:1050px){ .nav-search{display:none;} }
 
 /* search highlight / filter states */
@@ -353,26 +518,6 @@ body:not(.splash-lock) .hero-in{
 .section.search-empty .grid{display:none;}
 .section-no-match{display:none;text-align:center;color:var(--text-dim-2);padding:30px 0;font-size:.9rem;}
 .section.search-empty .section-no-match{display:block;}
-
-/* ---------- continue button ---------- */
-.btn-continue{background:var(--surface);border:1px solid var(--border);color:var(--gold-2);}
-.btn-continue:hover{transform:translateY(-3px);background:var(--surface-2);}
-
-/* ---------- section progress mini bar ---------- */
-.sec-progress{max-width:340px;margin:16px auto 0;}
-.sec-progress-text{font-size:.78rem;color:var(--text-dim-2);margin-bottom:6px;}
-.sec-progress .bar-track{height:6px;}
-
-/* ---------- star / favorite badge ---------- */
-.fav-star{
-  position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;z-index:3;
-  background:rgba(10,15,30,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
-  font-size:1rem;color:rgba(255,255,255,0.55);transition:all .2s ease;
-}
-.fav-star:hover{background:rgba(10,15,30,0.8);transform:scale(1.12);}
-.fav-star.on{color:var(--gold);text-shadow:0 0 10px rgba(232,181,77,0.6);}
-.empty-state{text-align:center;color:var(--text-dim-2);font-size:.92rem;max-width:1200px;margin:0 auto;display:none;padding:20px 0;}
-#favorites .grid:empty + .empty-state{display:block;}
 
 /* ---------- dashboard ---------- */
 .dashboard-section{padding-top:60px;}
@@ -436,7 +581,6 @@ body:not(.splash-lock) .hero-in{
 .btn-danger{background:rgba(236,111,111,0.12);color:var(--rose);border:1px solid rgba(236,111,111,0.3);}
 .btn-danger:hover{background:rgba(236,111,111,0.22);}
 
-/* reduced motion mode */
 body.reduce-motion *{animation-duration:0.001s !important;animation-delay:0s !important;transition-duration:0.001s !important;}
 body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 
@@ -474,32 +618,10 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 .congrats-card p{color:var(--text-dim);margin-bottom:26px;font-size:.95rem;}
 
 @media (max-width:820px){
-  .nav-links{position:fixed;top:64px;right:0;left:0;background:rgba(10,15,30,0.97);flex-direction:column;
-    padding:16px 6vw;gap:4px;transform:translateY(-140%);transition:transform .35s ease;border-bottom:1px solid var(--border-soft);}
-  .nav-links.open{transform:translateY(0);}
-  .nav-links a{width:100%;text-align:center;}
-  .burger{display:flex;}
   .stat{padding:16px 20px;}
 }
 
-/* ========================================================= */
-/* ===================  XP / LEVEL SYSTEM  ==================== */
-/* ========================================================= */
-.nav-xp-badge{
-  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
-  border-radius:999px;padding:6px 12px 6px 6px;cursor:pointer;transition:all .2s ease;
-}
-.nav-xp-badge:hover{background:var(--surface-2);transform:translateY(-1px);}
-.nav-xp-level-chip{
-  width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));
-  display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:900;
-  font-size:.78rem;color:#1a1200;flex:0 0 auto;
-}
-.nav-xp-text{display:flex;flex-direction:column;line-height:1.15;}
-.nav-xp-title{font-size:.72rem;font-weight:800;color:var(--gold-2);}
-.nav-xp-num{font-size:.66rem;color:var(--text-dim-2);}
-@media (max-width:1050px){ .nav-xp-text{display:none;} }
-
+/* ---------- XP / LEVEL SYSTEM ---------- */
 .xp-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:20px;padding:26px;grid-column:1/-1;}
 .xp-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px;}
 .xp-level-badge{display:flex;align-items:center;gap:14px;}
@@ -520,7 +642,6 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 @keyframes xpShine{0%{transform:translateX(-120%);}100%{transform:translateX(340%);}}
 .xp-bar-caption{display:flex;justify-content:space-between;font-size:.76rem;color:var(--text-dim-2);margin-top:8px;}
 
-/* level-up toast overlay */
 .levelup-overlay{position:fixed;inset:0;z-index:650;display:none;align-items:center;justify-content:center;
   background:rgba(5,8,16,0.85);backdrop-filter:blur(8px);padding:5vw;}
 .levelup-overlay.open{display:flex;}
@@ -530,9 +651,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 .levelup-card h2{font-family:'Cairo',sans-serif;font-size:1.4rem;font-weight:900;color:var(--gold-2);margin-bottom:8px;}
 .levelup-card p{color:var(--text-dim);font-size:.92rem;margin-bottom:22px;}
 
-/* ========================================================= */
-/* ===================  ADVENTURE MAP  ===================== */
-/* ========================================================= */
+/* ---------- ADVENTURE MAP ---------- */
 .map-wrap{max-width:1100px;margin:0 auto;position:relative;}
 .map-svg-wrap{background:var(--surface);border:1px solid var(--border-soft);border-radius:24px;padding:20px 10px 34px;overflow:hidden;}
 .map-svg-wrap svg{width:100%;height:auto;display:block;}
@@ -549,9 +668,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 .map-tooltip.show{opacity:1;}
 .map-stop-group{cursor:pointer;}
 
-/* ========================================================= */
-/* ===================  FOCUS MODE  ========================= */
-/* ========================================================= */
+/* ---------- FOCUS MODE ---------- */
 .focus-overlay{position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;
   background:radial-gradient(ellipse 800px 500px at 50% 0%, rgba(232,181,77,0.08), transparent 60%), rgba(4,7,14,0.97);
   backdrop-filter:blur(10px);padding:5vw;text-align:center;}
@@ -572,9 +689,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
 .focus-close:hover{background:var(--rose);color:#2a0808;}
 
-/* ========================================================= */
-/* ===================  ACHIEVEMENTS  ======================== */
-/* ========================================================= */
+/* ---------- ACHIEVEMENTS ---------- */
 .ach-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
 .ach-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:18px;padding:20px;text-align:center;
   transition:all .25s ease;position:relative;overflow:hidden;}
@@ -584,9 +699,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 .ach-card strong{display:block;font-size:.92rem;font-weight:800;margin-bottom:4px;}
 .ach-card span{font-size:.74rem;color:var(--text-dim-2);}
 
-/* ========================================================= */
-/* ===================  SMART REVIEW  ======================== */
-/* ========================================================= */
+/* ---------- SMART REVIEW ---------- */
 .rate-row{display:flex;gap:8px;justify-content:center;margin-top:14px;}
 .rate-btn{width:40px;height:40px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-soft);
   font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
@@ -603,10 +716,10 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 .review-dot.pri-red{background:var(--rose);}
 .review-dot.pri-yellow{background:var(--gold);}
 .review-row .rtitle{flex:1;font-size:.9rem;}
+.empty-state{text-align:center;color:var(--text-dim-2);font-size:.92rem;max-width:1200px;margin:0 auto;display:none;padding:20px 0;}
+#favorites .grid:empty + .empty-state{display:block;}
 
-/* ========================================================= */
-/* ===================  SHARE CARD  =========================== */
-/* ========================================================= */
+/* ---------- SHARE CARD ---------- */
 .share-card-wrap{max-width:420px;margin:0 auto;text-align:center;}
 #shareCanvas{width:100%;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
 </style>
@@ -643,14 +756,21 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
     <a href="#grammar-lectures">القواعد</a>
     <a href="#reading-lectures">الريدنق</a>
     <a href="#listening">الليسننق</a>
-    <a href="#favorites">المفضلة ⭐</a>
-    <a href="#adventure-map">خريطة الرحلة 🗺️</a>
-    <a href="#achievements">الإنجازات 🏅</a>
-    <a href="#smart-review" id="nav-smart-review">المراجعة الذكية 🎯</a>
     <a href="#ai-schedule" class="hot">جدولي الذكي</a>
-    <a href="#my-schedule" id="nav-my-schedule">جدولي 📋</a>
+    
+    <div class="dropdown" id="moreDropdown">
+      <a href="#" onclick="toggleDropdown(event)">المزيد ▾</a>
+      <div class="dropdown-content" id="dropdownContent">
+        <a href="#favorites">المفضلة ⭐</a>
+        <a href="#adventure-map">خريطة الرحلة 🗺️</a>
+        <a href="#achievements">الإنجازات 🏅</a>
+        <a href="#smart-review">المراجعة الذكية 🎯</a>
+        <a href="#my-schedule" id="nav-my-schedule">جدولي 📋</a>
+      </div>
+    </div>
   </div>
-  <div style="display:flex;align-items:center;gap:10px;">
+  
+  <div class="nav-actions">
     <div class="nav-search">
       <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="currentColor"/></svg>
       <input type="text" id="searchInput" placeholder="ابحث عن محاضرة أو نموذج... ( / )">
@@ -664,7 +784,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
       </div>
     </div>
     <div class="mini-ring" title="نسبة إنجازك الكلية">
-      <svg width="34" height="34"><circle class="track" cx="17" cy="17" r="14"/><circle class="fill" id="miniRingFill" cx="17" cy="17" r="14" stroke-dasharray="88" stroke-dashoffset="88"/></svg>
+      <svg width="30" height="30"><circle class="track" cx="15" cy="15" r="12"/><circle class="fill" id="miniRingFill" cx="15" cy="15" r="12" stroke-dasharray="75" stroke-dashoffset="75"/></svg>
       <span id="miniRingText">0%</span>
     </div>
     <button class="icon-btn" id="focusBtn" title="جلسة تركيز">🎯</button>
@@ -672,6 +792,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
     <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
   </div>
 </nav>
+
 <div class="scroll-progress"><div class="scroll-progress-fill" id="scrollProgressFill"></div></div>
 
 <header class="hero" id="home">
@@ -1177,8 +1298,6 @@ document.getElementById("modalRateRow").addEventListener("click", (e)=>{
   renderSmartReview();
 });
 
-/* delegated click handling for every "play" trigger on the page (cards + schedule rows),
-   works even after sections are re-rendered dynamically */
 document.addEventListener("click", (e)=>{
   const trigger = e.target.closest(".play-trigger");
   if(!trigger) return;
@@ -1205,13 +1324,7 @@ const io = new IntersectionObserver((entries)=>{
 function observeReveals(){ document.querySelectorAll(".reveal:not(.in)").forEach(el=> io.observe(el)); }
 observeReveals();
 
-/* ========================= JOURNEY PATH (hero signature) ========================= */
-const checkpointDefs = [
-  {frac:0.05, label:"القواعد", count:()=>grammarLectures.length+grammarModels.length, of:()=>grammarLectures.length+grammarModels.length},
-  {frac:0.5,  label:"الريدنق", count:()=>0, of:()=>readingLectures.length+readingModels.length},
-  {frac:0.95, label:"الليسننق", count:()=>0, of:()=>listening.length},
-  {frac:1.0,  label:"النهاية 🎓", count:()=>0, of:()=>1}
-];
+/* ========================= JOURNEY PATH ========================= */
 const journeyPath = document.getElementById("journeyFill");
 const pathLen = journeyPath.getTotalLength ? journeyPath.getTotalLength() : 900;
 journeyPath.setAttribute("stroke-dasharray", pathLen);
@@ -1245,7 +1358,7 @@ function updateProgressUI(){
   renderCheckpoints();
 
   const ring = document.getElementById("miniRingFill");
-  const circumference = 2*Math.PI*14;
+  const circumference = 2*Math.PI*12;
   ring.setAttribute("stroke-dasharray", circumference);
   ring.style.strokeDashoffset = circumference - circumference*pct;
   document.getElementById("miniRingText").textContent = pctInt+"%";
@@ -1420,9 +1533,7 @@ window.toggleVideoChecked = function(id, dayIndex){
   const schedule = getSchedule();
   if(schedule){
     const day = schedule.plan.find(d=>d.dayIndex===dayIndex);
-    const wasComplete = day && !wasChecked ? false : null;
     renderMySchedule();
-    // keep this day open after re-render
     const openDays = getOpenDays(); openDays.add(dayIndex); saveOpenDays(openDays);
     const card = document.querySelector('.day-card[data-day="'+dayIndex+'"]');
     if(card) card.classList.add("open");
@@ -1668,7 +1779,6 @@ const MAP_STOPS = [
   {key:"tokyo",    emoji:"🗾", name:"طوكيو",   sub:"قمة الإتقان 🏆", frac:1.00}
 ];
 function xpForMapFrac(frac){
-  // total xp target: rough max achievable estimate (all videos + section + day + streak bonuses)
   const maxVideoXP = ALL_VIDEOS.length * XP_PER_VIDEO;
   const maxBonusXP = SECTIONS.length * XP_SECTION_BONUS + XP_STREAK_BONUS*3;
   const maxXP = maxVideoXP + maxBonusXP;
@@ -1690,12 +1800,10 @@ function renderAdventureMap(){
     pathD += " Q "+(marginX+usableW*(MAP_STOPS[i-1].frac+s.frac)/2)+" "+(Y+wob)+" "+x+" "+Y;
   });
 
-  // determine furthest unlocked stop (progress can't skip ahead of XP)
   let unlockedIdx = 0;
   MAP_STOPS.forEach((s,i)=>{ if(xp >= xpForMapFrac(s.frac)) unlockedIdx = i; });
 
   let svgHtml = `<path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" stroke-linecap="round"/>`;
-  // progress portion of path (approximate via stop-by-stop unlocked coloring)
   const progFrac = Math.min(1, unlockedIdx / (MAP_STOPS.length-1)) +
     (unlockedIdx<MAP_STOPS.length-1 ? Math.min(1,(xp-xpForMapFrac(MAP_STOPS[unlockedIdx].frac))/Math.max(1,xpForMapFrac(MAP_STOPS[unlockedIdx+1].frac)-xpForMapFrac(MAP_STOPS[unlockedIdx].frac)))/(MAP_STOPS.length-1) : 0);
   svgHtml += `<path d="${pathD}" fill="none" stroke="url(#gradPath)" stroke-width="5" stroke-linecap="round"
@@ -2066,7 +2174,24 @@ window.addEventListener("scroll", ()=>{
 });
 toTopBtn.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
 
-/* ========================= SPLASH / WELCOME SCREEN ========================= */
+/* ========================= DROPDOWN TOGGLE ========================= */
+function toggleDropdown(e) {
+  e.preventDefault();
+  const content = document.getElementById('dropdownContent');
+  if (window.innerWidth <= 820) {
+    content.classList.toggle('open');
+  }
+}
+
+document.addEventListener('click', function(event) {
+  const dropdown = document.getElementById('moreDropdown');
+  const content = document.getElementById('dropdownContent');
+  if (window.innerWidth <= 820 && dropdown && !dropdown.contains(event.target)) {
+    content.classList.remove('open');
+  }
+});
+
+/* ========================= SPLASH ========================= */
 (function initSplash(){
   const splash = document.getElementById("splash");
   const titleEl = document.getElementById("splashTitle");
