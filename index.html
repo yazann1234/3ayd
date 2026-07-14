@@ -326,6 +326,153 @@ body:not(.splash-lock) .hero-in{
 }
 @keyframes heroIn{to{opacity:1;transform:translateY(0) scale(1);}}
 
+/* ---------- scroll progress bar ---------- */
+.scroll-progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:101;background:transparent;}
+.scroll-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .1s linear;}
+
+/* ---------- nav search + icon button ---------- */
+.nav-search{
+  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border-soft);
+  border-radius:999px;padding:8px 14px;color:var(--text-dim-2);transition:border-color .2s ease;
+}
+.nav-search:focus-within{border-color:var(--gold);}
+.nav-search input{background:none;border:none;color:var(--text);font-family:inherit;font-size:.85rem;width:180px;}
+.nav-search input:focus{outline:none;}
+.nav-search input::placeholder{color:var(--text-dim-2);}
+.nav-search-count{font-size:.72rem;color:var(--gold-2);white-space:nowrap;}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--border-soft);
+  color:var(--text-dim);font-size:1.05rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease;
+}
+.icon-btn:hover{background:var(--surface-2);color:var(--gold-2);transform:rotate(35deg);}
+@media (max-width:1050px){ .nav-search{display:none;} }
+
+/* search highlight / filter states */
+.card.search-hide{display:none;}
+.card.search-match{outline:2px solid var(--gold);outline-offset:2px;}
+.section.search-empty .grid{display:none;}
+.section-no-match{display:none;text-align:center;color:var(--text-dim-2);padding:30px 0;font-size:.9rem;}
+.section.search-empty .section-no-match{display:block;}
+
+/* ---------- continue button ---------- */
+.btn-continue{background:var(--surface);border:1px solid var(--border);color:var(--gold-2);}
+.btn-continue:hover{transform:translateY(-3px);background:var(--surface-2);}
+
+/* ---------- section progress mini bar ---------- */
+.sec-progress{max-width:340px;margin:16px auto 0;}
+.sec-progress-text{font-size:.78rem;color:var(--text-dim-2);margin-bottom:6px;}
+.sec-progress .bar-track{height:6px;}
+
+/* ---------- star / favorite badge ---------- */
+.fav-star{
+  position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;z-index:3;
+  background:rgba(10,15,30,0.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:rgba(255,255,255,0.55);transition:all .2s ease;
+}
+.fav-star:hover{background:rgba(10,15,30,0.8);transform:scale(1.12);}
+.fav-star.on{color:var(--gold);text-shadow:0 0 10px rgba(232,181,77,0.6);}
+.empty-state{text-align:center;color:var(--text-dim-2);font-size:.92rem;max-width:1200px;margin:0 auto;display:none;padding:20px 0;}
+#favorites .grid:empty + .empty-state{display:block;}
+
+/* ---------- dashboard ---------- */
+.dashboard-section{padding-top:60px;}
+.dash-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:20px;}
+.dash-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:20px;padding:26px;}
+.dash-big{display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
+.dash-ring-wrap{position:relative;width:130px;height:130px;flex:0 0 auto;}
+.dash-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.dash-ring-wrap circle{fill:none;stroke-width:9;}
+.dash-ring-wrap .track{stroke:var(--surface-2);}
+.dash-ring-wrap .fill{stroke:url(#gradPath);stroke-linecap:round;transition:stroke-dashoffset .8s ease;}
+.dash-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.dash-ring-text strong{font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:900;color:var(--gold-2);}
+.dash-ring-text span{font-size:.68rem;color:var(--text-dim);margin-top:2px;}
+.dash-big-info{display:flex;flex-direction:column;gap:12px;flex:1;min-width:160px;}
+.dash-big-info div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--border-soft);padding-bottom:8px;}
+.dash-big-info strong{font-family:'Cairo',sans-serif;font-size:1.2rem;color:var(--text);}
+.dash-big-info span{font-size:.8rem;color:var(--text-dim-2);}
+.dash-streak{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;}
+.streak-flame{font-size:2.6rem;filter:drop-shadow(0 0 14px rgba(232,181,77,0.35));animation:flamePulse 2.2s ease-in-out infinite;}
+@keyframes flamePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.dash-streak strong{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:900;color:var(--gold-2);margin-top:6px;}
+.dash-streak span{color:var(--text-dim);font-size:.9rem;}
+.dash-streak small{color:var(--text-dim-2);margin-top:10px;font-size:.76rem;}
+.dash-sections-title{display:block;margin-bottom:16px;}
+.dash-sec-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:.82rem;}
+.dash-sec-row span.lbl{width:110px;flex:0 0 auto;color:var(--text-dim);}
+.dash-sec-row .bar-track{flex:1;height:7px;}
+.dash-sec-row span.pct{width:38px;flex:0 0 auto;text-align:left;color:var(--text-dim-2);}
+@media (max-width:900px){ .dash-grid{grid-template-columns:1fr;} }
+
+/* ---------- settings drawer ---------- */
+.settings-overlay{position:fixed;inset:0;z-index:400;background:rgba(5,8,16,0.6);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.settings-overlay.open{opacity:1;pointer-events:auto;}
+.settings-drawer{
+  position:fixed;top:0;bottom:0;left:0;width:min(360px,88vw);z-index:401;background:var(--bg-2);
+  border-right:1px solid var(--border);box-shadow:20px 0 60px rgba(0,0,0,0.4);
+  padding:26px 24px;overflow-y:auto;transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.9,.25,1);
+}
+.settings-drawer.open{transform:translateX(0);}
+.settings-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;}
+.settings-head h3{font-size:1.2rem;font-weight:800;}
+.settings-block{margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--border-soft);}
+.settings-block:last-child{border-bottom:none;}
+.settings-block > strong{display:block;margin-bottom:12px;font-size:.95rem;}
+.settings-hint{font-size:.8rem;color:var(--text-dim-2);margin-bottom:14px;}
+.theme-swatches{display:flex;gap:12px;}
+.swatch{width:42px;height:42px;border-radius:50%;border:2px solid var(--border-soft);
+  background:linear-gradient(135deg,var(--sw1),var(--sw2));transition:all .2s ease;}
+.swatch:hover{transform:scale(1.1);}
+.swatch.active{border-color:var(--text);box-shadow:0 0 0 3px rgba(255,255,255,0.12);}
+.settings-toggle{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.92rem;}
+.settings-toggle input{display:none;}
+.toggle-track{width:44px;height:24px;border-radius:999px;background:var(--surface-2);position:relative;transition:background .2s ease;flex:0 0 auto;}
+.toggle-thumb{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:var(--text-dim);transition:all .25s ease;}
+.settings-toggle input:checked + .toggle-track{background:var(--gold);}
+.settings-toggle input:checked + .toggle-track .toggle-thumb{right:23px;background:#1a1200;}
+.settings-btn-row{display:flex;gap:10px;flex-wrap:wrap;}
+.btn.sm{padding:10px 16px;font-size:.82rem;border-radius:10px;}
+.btn-danger{background:rgba(236,111,111,0.12);color:var(--rose);border:1px solid rgba(236,111,111,0.3);}
+.btn-danger:hover{background:rgba(236,111,111,0.22);}
+
+/* reduced motion mode */
+body.reduce-motion *{animation-duration:0.001s !important;animation-delay:0s !important;transition-duration:0.001s !important;}
+body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
+
+/* ---------- back to top ---------- */
+.to-top{
+  position:fixed;bottom:26px;left:26px;width:48px;height:48px;border-radius:50%;z-index:90;
+  background:var(--surface);border:1px solid var(--border-soft);color:var(--gold-2);font-size:1.2rem;
+  display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
+  transform:translateY(20px);transition:all .3s ease;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.to-top:hover{background:var(--surface-2);transform:translateY(-4px);}
+
+/* ---------- confetti ---------- */
+.confetti-layer{position:fixed;inset:0;z-index:500;pointer-events:none;overflow:hidden;}
+.confetti-piece{position:absolute;top:-20px;border-radius:2px;animation:confettiFall linear forwards;}
+@keyframes confettiFall{
+  to{ transform:translateY(105vh) rotate(var(--rot)); opacity:0.15; }
+}
+
+/* ---------- congrats overlay ---------- */
+.congrats-overlay{
+  position:fixed;inset:0;z-index:600;display:none;align-items:center;justify-content:center;
+  background:rgba(5,8,16,0.85);backdrop-filter:blur(8px);padding:5vw;
+}
+.congrats-overlay.open{display:flex;}
+.congrats-card{
+  max-width:480px;text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:48px 36px;box-shadow:var(--shadow);
+  animation:congratsPop .5s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes congratsPop{from{transform:scale(.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.congrats-emoji{font-size:4rem;margin-bottom:16px;}
+.congrats-card h2{font-size:1.5rem;font-weight:800;margin-bottom:14px;}
+.congrats-card p{color:var(--text-dim);margin-bottom:26px;font-size:.95rem;}
+
 @media (max-width:820px){
   .nav-links{position:fixed;top:64px;right:0;left:0;background:rgba(10,15,30,0.97);flex-direction:column;
     padding:16px 6vw;gap:4px;transform:translateY(-140%);transition:transform .35s ease;border-bottom:1px solid var(--border-soft);}
@@ -364,20 +511,29 @@ body:not(.splash-lock) .hero-in{
 <nav id="mainNav">
   <div class="brand"><span class="dot"></span> إتقان</div>
   <div class="nav-links" id="navLinks">
+    <a href="#dashboard">إحصائياتي</a>
     <a href="#grammar-lectures">القواعد</a>
     <a href="#reading-lectures">الريدنق</a>
     <a href="#listening">الليسننق</a>
+    <a href="#favorites">المفضلة ⭐</a>
     <a href="#ai-schedule" class="hot">جدولي الذكي</a>
     <a href="#my-schedule" id="nav-my-schedule">جدولي 📋</a>
   </div>
-  <div style="display:flex;align-items:center;gap:14px;">
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="nav-search">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 5L20.49 19zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" fill="currentColor"/></svg>
+      <input type="text" id="searchInput" placeholder="ابحث عن محاضرة أو نموذج... ( / )">
+      <span class="nav-search-count" id="searchCount"></span>
+    </div>
     <div class="mini-ring" title="نسبة إنجازك الكلية">
       <svg width="34" height="34"><circle class="track" cx="17" cy="17" r="14"/><circle class="fill" id="miniRingFill" cx="17" cy="17" r="14" stroke-dasharray="88" stroke-dashoffset="88"/></svg>
       <span id="miniRingText">0%</span>
     </div>
+    <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙</button>
     <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="scroll-progress"><div class="scroll-progress-fill" id="scrollProgressFill"></div></div>
 
 <header class="hero" id="home">
   <div class="eyebrow hero-in" style="animation-delay:.1s">✦ منصتك الذكية للتحضير الشامل — Grammar · Reading · Listening</div>
@@ -386,6 +542,7 @@ body:not(.splash-lock) .hero-in{
   <div class="hero-ctas hero-in" style="animation-delay:.5s">
     <a class="btn btn-primary" href="#grammar-lectures">ابدأ المذاكرة الآن</a>
     <a class="btn btn-ghost" href="#ai-schedule">أنشئ جدولي الذكي 🧠</a>
+    <button class="btn btn-continue" id="continueBtn">أكمل من حيث توقفت ⏵</button>
   </div>
 
   <div class="stats-row reveal">
@@ -410,11 +567,46 @@ body:not(.splash-lock) .hero-in{
   </div>
 </header>
 
+<section class="section dashboard-section" id="dashboard">
+  <div class="section-head reveal">
+    <span class="tag">📊 لوحتك الشخصية</span>
+    <h2>إحصائياتي</h2>
+    <p>نظرة سريعة على تقدمك في كل قسم، وسلسلة أيام المذاكرة المتتالية، والوقت المتبقي تقريباً.</p>
+  </div>
+
+  <div class="dash-grid reveal">
+    <div class="dash-card dash-big">
+      <div class="dash-ring-wrap">
+        <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" id="dashRingFill" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="327"/></svg>
+        <div class="dash-ring-text"><strong id="dashRingPercent">0%</strong><span>إجمالي الإنجاز</span></div>
+      </div>
+      <div class="dash-big-info">
+        <div><strong id="dashDoneCount">0</strong><span>فيديو مكتمل</span></div>
+        <div><strong id="dashLeftCount">114</strong><span>فيديو متبقٍ</span></div>
+        <div><strong id="dashHoursLeft">—</strong><span>ساعة متبقية تقريباً</span></div>
+      </div>
+    </div>
+
+    <div class="dash-card dash-streak">
+      <div class="streak-flame" id="streakFlame">🔥</div>
+      <strong id="streakCount">0</strong>
+      <span>يوم مذاكرة متتالٍ</span>
+      <small id="streakBest">أفضل سلسلة: 0 يوم</small>
+    </div>
+
+    <div class="dash-card dash-sections">
+      <strong class="dash-sections-title">تقدمك في كل قسم</strong>
+      <div id="dashSectionBars"></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="grammar-lectures">
   <div class="section-head reveal">
     <span class="tag">01 — GRAMMAR</span>
     <h2>محاضرات القواعد</h2>
     <p>16 فيديو تبني لك الأساس الكامل لقواعد اللغة، محاضرة تلوها مراجعة لترسيخ الفهم.</p>
+    <div class="sec-progress" data-progress-for="grammarLectures"></div>
   </div>
   <div class="grid" id="grid-grammar-lectures"></div>
 </section>
@@ -424,6 +616,7 @@ body:not(.splash-lock) .hero-in{
     <span class="tag">02 — GRAMMAR PRACTICE</span>
     <h2>حلول نماذج القواعد</h2>
     <p>42 نموذجاً محلولاً بالتفصيل لتطبيق ما تعلمته عملياً قبل الاختبار.</p>
+    <div class="sec-progress" data-progress-for="grammarModels"></div>
   </div>
   <div class="grid" id="grid-grammar-models"></div>
 </section>
@@ -433,6 +626,7 @@ body:not(.splash-lock) .hero-in{
     <span class="tag">03 — READING</span>
     <h2>محاضرات الريدنق</h2>
     <p>استراتيجيات فهم النصوص والقطع مع مراجعة شاملة وخطة مذاكرة وحجب.</p>
+    <div class="sec-progress" data-progress-for="readingLectures"></div>
   </div>
   <div class="grid" id="grid-reading-lectures"></div>
 </section>
@@ -442,6 +636,7 @@ body:not(.splash-lock) .hero-in{
     <span class="tag">04 — READING PRACTICE</span>
     <h2>حلول نماذج الريدنق</h2>
     <p>45 نموذجاً محلولاً لتتقن قراءة وتحليل أي قطعة تواجهك.</p>
+    <div class="sec-progress" data-progress-for="readingModels"></div>
   </div>
   <div class="grid" id="grid-reading-models"></div>
 </section>
@@ -451,8 +646,19 @@ body:not(.splash-lock) .hero-in{
     <span class="tag">05 — LISTENING</span>
     <h2>محاضرات الليسننق</h2>
     <p>أساسيات الاستماع وحل نموذج تطبيقي.</p>
+    <div class="sec-progress" data-progress-for="listening"></div>
   </div>
   <div class="grid" id="grid-listening"></div>
+</section>
+
+<section class="section alt" id="favorites">
+  <div class="section-head reveal">
+    <span class="tag">⭐ المفضلة</span>
+    <h2>الفيديوهات المفضلة لديك</h2>
+    <p>اضغط على النجمة في أي فيديو لإضافته هنا، لترجع له بسرعة وقت المراجعة.</p>
+  </div>
+  <div class="grid" id="grid-favorites"></div>
+  <p class="empty-state" id="favoritesEmpty">لم تُضِف أي فيديو للمفضلة بعد — اضغط ⭐ على أي كرت لإضافته.</p>
 </section>
 
 <section class="section alt" id="ai-schedule">
@@ -501,6 +707,61 @@ body:not(.splash-lock) .hero-in{
 </div>
 
 <div id="toast"></div>
+
+<div class="confetti-layer" id="confettiLayer"></div>
+
+<button class="to-top" id="toTopBtn" title="العودة للأعلى">↑</button>
+
+<div class="settings-overlay" id="settingsOverlay"></div>
+<aside class="settings-drawer" id="settingsDrawer">
+  <div class="settings-head">
+    <h3>⚙ الإعدادات</h3>
+    <button class="modal-close" id="settingsCloseBtn">×</button>
+  </div>
+
+  <div class="settings-block">
+    <strong>اللون المميز للموقع</strong>
+    <div class="theme-swatches" id="themeSwatches">
+      <button class="swatch" data-theme="gold" style="--sw1:#e8b54d;--sw2:#2dd4bf" title="ذهبي × فيروزي"></button>
+      <button class="swatch" data-theme="violet" style="--sw1:#a78bfa;--sw2:#f472b6" title="بنفسجي × وردي"></button>
+      <button class="swatch" data-theme="blue" style="--sw1:#60a5fa;--sw2:#34d399" title="أزرق × أخضر"></button>
+      <button class="swatch" data-theme="rose" style="--sw1:#fb7185;--sw2:#fbbf24" title="وردي × كهرماني"></button>
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <label class="settings-toggle">
+      <span>تقليل الحركة والانيميشن</span>
+      <input type="checkbox" id="reduceMotionToggle">
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </label>
+  </div>
+
+  <div class="settings-block">
+    <strong>نسخ احتياطي لتقدمك</strong>
+    <p class="settings-hint">احفظ نسخة من تقدمك وجدولك على جهازك، وارجعها لاحقاً أو انقلها لجهاز آخر.</p>
+    <div class="settings-btn-row">
+      <button class="btn btn-ghost sm" id="exportBtn">⬇ تصدير نسخة</button>
+      <label class="btn btn-ghost sm" for="importFile">⬆ استيراد نسخة</label>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+  </div>
+
+  <div class="settings-block">
+    <strong>إعادة الضبط</strong>
+    <p class="settings-hint">يحذف كل تقدمك، مفضلاتك، وجدولك، ويبدأ من جديد.</p>
+    <button class="btn btn-danger sm" id="resetAllBtn">🗑 حذف كل شيء والبدء من جديد</button>
+  </div>
+</aside>
+
+<div class="congrats-overlay" id="congratsOverlay">
+  <div class="congrats-card">
+    <div class="congrats-emoji">🏆</div>
+    <h2>مبروك! أكملت المنصة بالكامل</h2>
+    <p>أنهيت كل الـ114 فيديو بنجاح — هذا إنجاز حقيقي يستحق الفخر. أنت الآن جاهز بثقة أكبر لخوض الاختبار.</p>
+    <button class="btn btn-primary" id="congratsCloseBtn">شكراً، أكمل ✦</button>
+  </div>
+</div>
 
 <script>
 /* ========================= DATA ========================= */
@@ -573,6 +834,12 @@ const MOTIVATIONAL = [
 const LS_CHECKED = "itqan_checked_v1";
 const LS_SCHEDULE = "itqan_schedule_v1";
 const LS_OPEN_DAYS = "itqan_open_days_v1";
+const LS_FAVS = "itqan_favs_v1";
+const LS_THEME = "itqan_theme_v1";
+const LS_REDUCE_MOTION = "itqan_reduce_motion_v1";
+const LS_STREAK_DATES = "itqan_streak_dates_v1";
+const LS_BEST_STREAK = "itqan_best_streak_v1";
+const ALL_LS_KEYS = [LS_CHECKED, LS_SCHEDULE, LS_OPEN_DAYS, LS_FAVS, LS_THEME, LS_REDUCE_MOTION, LS_STREAK_DATES, LS_BEST_STREAK];
 
 function getChecked(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_CHECKED)||"[]")); }catch(e){ return new Set(); } }
 function saveChecked(set){ localStorage.setItem(LS_CHECKED, JSON.stringify([...set])); }
@@ -580,8 +847,13 @@ function getSchedule(){ try{ return JSON.parse(localStorage.getItem(LS_SCHEDULE)
 function saveSchedule(s){ localStorage.setItem(LS_SCHEDULE, JSON.stringify(s)); }
 function getOpenDays(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_OPEN_DAYS)||"[]")); }catch(e){ return new Set(); } }
 function saveOpenDays(set){ localStorage.setItem(LS_OPEN_DAYS, JSON.stringify([...set])); }
+function getFavs(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_FAVS)||"[]")); }catch(e){ return new Set(); } }
+function saveFavs(set){ localStorage.setItem(LS_FAVS, JSON.stringify([...set])); }
+function getStreakDates(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_STREAK_DATES)||"[]")); }catch(e){ return new Set(); } }
+function saveStreakDates(set){ localStorage.setItem(LS_STREAK_DATES, JSON.stringify([...set])); }
 
 let checkedSet = getChecked();
+let favSet = getFavs();
 
 /* ========================= RENDER MAIN GRIDS ========================= */
 function escAttr(str){
@@ -595,9 +867,11 @@ function escAttr(str){
 
 function cardHtml(v){
   const watched = checkedSet.has(v.id) ? "watched" : "";
+  const favOn = favSet.has(v.id) ? "on" : "";
   return `
-  <div class="card reveal ${watched}" data-vid="${v.id}">
+  <div class="card reveal ${watched}" data-vid="${v.id}" data-title="${escAttr(v.title)}">
     <div class="watched-badge"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg></div>
+    <button class="fav-star ${favOn}" data-fav="${v.id}" title="أضف للمفضلة">★</button>
     <div class="thumb play-trigger" data-yt="${v.yt}" data-title="${escAttr(v.title)}">
       <img src="https://img.youtube.com/vi/${v.yt}/mqdefault.jpg" loading="lazy" alt="${escAttr(v.title)}">
       <div class="play"><div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
@@ -706,6 +980,7 @@ function updateProgressUI(){
   ring.setAttribute("stroke-dasharray", circumference);
   ring.style.strokeDashoffset = circumference - circumference*pct;
   document.getElementById("miniRingText").textContent = pctInt+"%";
+  renderDashboard();
 }
 updateProgressUI();
 
@@ -866,6 +1141,7 @@ window.toggleVideoChecked = function(id, dayIndex){
   const wasChecked = checkedSet.has(id);
   if(wasChecked) checkedSet.delete(id); else checkedSet.add(id);
   saveChecked(checkedSet);
+  if(!wasChecked) recordStudyToday();
   refreshWatchedBadges();
   updateProgressUI();
 
@@ -881,6 +1157,7 @@ window.toggleVideoChecked = function(id, dayIndex){
 
     if(day && dayIsComplete(day) && !wasChecked){
       showToast("🎉 أتممت اليوم "+dayIndex+"! "+quoteForDay(dayIndex));
+      fireConfetti(30,false);
     }
   }
   observeReveals();
@@ -906,6 +1183,236 @@ function showToast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=> t.classList.remove("show"), 3800);
 }
+
+/* ========================= FAVORITES ========================= */
+function renderFavorites(){
+  const grid = document.getElementById("grid-favorites");
+  const items = ALL_VIDEOS.filter(v=>favSet.has(v.id));
+  grid.innerHTML = items.map(cardHtml).join("");
+  document.getElementById("favoritesEmpty").style.display = items.length ? "none" : "block";
+  observeReveals();
+}
+function toggleFavorite(id){
+  if(favSet.has(id)) favSet.delete(id); else favSet.add(id);
+  saveFavs(favSet);
+  document.querySelectorAll('.fav-star[data-fav="'+id+'"]').forEach(b=> b.classList.toggle("on", favSet.has(id)));
+  renderFavorites();
+}
+document.addEventListener("click", (e)=>{
+  const favBtn = e.target.closest(".fav-star");
+  if(!favBtn) return;
+  e.preventDefault(); e.stopPropagation();
+  toggleFavorite(favBtn.getAttribute("data-fav"));
+});
+
+/* ========================= SEARCH ========================= */
+const searchInput = document.getElementById("searchInput");
+const searchCount = document.getElementById("searchCount");
+searchInput.addEventListener("input", ()=>{
+  const q = searchInput.value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll("section.section").forEach(sec=>{
+    const grid = sec.querySelector(".grid");
+    if(!grid) return;
+    let matches = 0;
+    grid.querySelectorAll(".card").forEach(card=>{
+      const title = (card.getAttribute("data-title")||"").toLowerCase();
+      const show = !q || title.includes(q);
+      card.classList.toggle("search-hide", !show);
+      if(show) matches++;
+    });
+    sec.classList.toggle("search-empty", !!q && matches===0);
+    if(q) total += matches;
+  });
+  searchCount.textContent = q ? (total+" نتيجة") : "";
+});
+document.addEventListener("keydown", (e)=>{
+  if(e.key==="/" && document.activeElement!==searchInput){ e.preventDefault(); searchInput.focus(); }
+  if(e.key==="Escape"){ closeModal(); closeSettings(); }
+});
+
+/* ========================= STREAK ========================= */
+function dateKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function recordStudyToday(){
+  const dates = getStreakDates();
+  dates.add(dateKey(new Date()));
+  saveStreakDates(dates);
+}
+function computeStreak(daySet){
+  let d = new Date();
+  if(!daySet.has(dateKey(d))) d.setDate(d.getDate()-1);
+  let count = 0;
+  while(daySet.has(dateKey(d))){ count++; d.setDate(d.getDate()-1); }
+  return count;
+}
+
+/* ========================= DASHBOARD ========================= */
+const SECTION_LABELS = {grammarLectures:"محاضرات القواعد", grammarModels:"حلول نماذج القواعد", readingLectures:"محاضرات الريدنق", readingModels:"حلول نماذج الريدنق", listening:"محاضرات الليسننق"};
+let dashRingLen = null;
+function renderDashboard(){
+  const pct = overallCompletion();
+  const ring = document.getElementById("dashRingFill");
+  if(ring){
+    if(dashRingLen===null) dashRingLen = 2*Math.PI*52;
+    ring.setAttribute("stroke-dasharray", dashRingLen);
+    ring.style.strokeDashoffset = dashRingLen - dashRingLen*pct;
+  }
+  document.getElementById("dashRingPercent").textContent = Math.round(pct*100)+"%";
+  document.getElementById("dashDoneCount").textContent = checkedSet.size;
+  const left = ALL_VIDEOS.length - checkedSet.size;
+  document.getElementById("dashLeftCount").textContent = left;
+  const avgMinutesPerVideo = 11;
+  document.getElementById("dashHoursLeft").textContent = Math.round((left*avgMinutesPerVideo/60)*10)/10;
+
+  const dates = getStreakDates();
+  const current = computeStreak(dates);
+  let best = parseInt(localStorage.getItem(LS_BEST_STREAK)||"0",10);
+  if(current>best){ best = current; localStorage.setItem(LS_BEST_STREAK, String(best)); }
+  document.getElementById("streakCount").textContent = current;
+  document.getElementById("streakBest").textContent = "أفضل سلسلة: "+best+" يوم";
+
+  document.getElementById("dashSectionBars").innerHTML = SECTIONS.map(s=>{
+    const done = s.data.filter(v=>checkedSet.has(v.id)).length;
+    const total = s.data.length;
+    const p = total ? Math.round((done/total)*100) : 0;
+    return `<div class="dash-sec-row"><span class="lbl">${SECTION_LABELS[s.key]}</span><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div><span class="pct">${p}%</span></div>`;
+  }).join("");
+
+  document.querySelectorAll(".sec-progress[data-progress-for]").forEach(el=>{
+    const key = el.getAttribute("data-progress-for");
+    const sec = SECTIONS.find(s=>s.key===key);
+    if(!sec) return;
+    const done = sec.data.filter(v=>checkedSet.has(v.id)).length;
+    const total = sec.data.length;
+    const p = total ? Math.round((done/total)*100) : 0;
+    el.innerHTML = `<div class="sec-progress-text">${done} من ${total} مكتمل — ${p}%</div><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div>`;
+  });
+
+  if(pct>=1 && !window.__congratsShown){
+    window.__congratsShown = true;
+    fireConfetti(110, true);
+    document.getElementById("congratsOverlay").classList.add("open");
+  }
+}
+
+/* ========================= CONFETTI ========================= */
+function fireConfetti(count, big){
+  const layer = document.getElementById("confettiLayer");
+  const colors = ["#e8b54d","#2dd4bf","#f5cd7a","#ec6f6f","#eef2f9"];
+  for(let i=0;i<count;i++){
+    const el = document.createElement("div");
+    el.className = "confetti-piece";
+    const size = big ? (7+Math.random()*9) : (5+Math.random()*5);
+    el.style.width = size+"px";
+    el.style.height = (size*0.42)+"px";
+    el.style.left = (Math.random()*100)+"vw";
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const duration = 2.3+Math.random()*1.7;
+    el.style.animationDuration = duration+"s";
+    el.style.setProperty("--rot", (Math.random()*720-360)+"deg");
+    layer.appendChild(el);
+    setTimeout(()=> el.remove(), duration*1000+250);
+  }
+}
+document.getElementById("congratsCloseBtn").addEventListener("click", ()=>{
+  document.getElementById("congratsOverlay").classList.remove("open");
+});
+
+/* ========================= CONTINUE WHERE LEFT OFF ========================= */
+document.getElementById("continueBtn").addEventListener("click", ()=>{
+  const next = ALL_VIDEOS.find(v=> !checkedSet.has(v.id));
+  if(!next){ showToast("أنجزت كل الفيديوهات فعلاً! 🎉"); return; }
+  openModal(next.yt, next.title);
+});
+
+/* ========================= SETTINGS DRAWER ========================= */
+const settingsDrawer = document.getElementById("settingsDrawer");
+const settingsOverlay = document.getElementById("settingsOverlay");
+function openSettings(){ settingsDrawer.classList.add("open"); settingsOverlay.classList.add("open"); }
+function closeSettings(){ settingsDrawer.classList.remove("open"); settingsOverlay.classList.remove("open"); }
+document.getElementById("settingsBtn").addEventListener("click", openSettings);
+document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
+settingsOverlay.addEventListener("click", closeSettings);
+
+const THEMES = {
+  gold:   {gold:"#e8b54d", gold2:"#f5cd7a", teal:"#2dd4bf"},
+  violet: {gold:"#a78bfa", gold2:"#c4b5fd", teal:"#f472b6"},
+  blue:   {gold:"#60a5fa", gold2:"#93c5fd", teal:"#34d399"},
+  rose:   {gold:"#fb7185", gold2:"#fda4af", teal:"#fbbf24"}
+};
+function applyTheme(name){
+  const t = THEMES[name] || THEMES.gold;
+  const root = document.documentElement.style;
+  root.setProperty("--gold", t.gold);
+  root.setProperty("--gold-2", t.gold2);
+  root.setProperty("--teal", t.teal);
+  document.querySelectorAll(".swatch").forEach(sw=> sw.classList.toggle("active", sw.getAttribute("data-theme")===name));
+  const gradPath = document.querySelectorAll("#gradPath stop");
+  if(gradPath[0]) gradPath[0].setAttribute("stop-color", t.gold);
+  if(gradPath[1]) gradPath[1].setAttribute("stop-color", t.teal);
+  const splashGrad = document.querySelectorAll("#splashGrad stop");
+  if(splashGrad[0]) splashGrad[0].setAttribute("stop-color", t.gold);
+  if(splashGrad[1]) splashGrad[1].setAttribute("stop-color", t.teal);
+  localStorage.setItem(LS_THEME, name);
+}
+document.querySelectorAll(".swatch").forEach(sw=>{
+  sw.addEventListener("click", ()=> applyTheme(sw.getAttribute("data-theme")));
+});
+
+const reduceMotionToggle = document.getElementById("reduceMotionToggle");
+function applyReduceMotion(on){
+  document.body.classList.toggle("reduce-motion", on);
+  reduceMotionToggle.checked = on;
+  localStorage.setItem(LS_REDUCE_MOTION, on ? "1" : "0");
+}
+reduceMotionToggle.addEventListener("change", ()=> applyReduceMotion(reduceMotionToggle.checked));
+
+document.getElementById("exportBtn").addEventListener("click", ()=>{
+  const data = {};
+  ALL_LS_KEYS.forEach(k=>{ const v = localStorage.getItem(k); if(v!==null) data[k]=v; });
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "itqan-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  showToast("تم تنزيل نسخة احتياطية من تقدمك 📥");
+});
+document.getElementById("importFile").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      ALL_LS_KEYS.forEach(k=>{ if(data[k]!==undefined) localStorage.setItem(k, data[k]); });
+      showToast("تم استيراد نسختك بنجاح، جارٍ التحديث...");
+      setTimeout(()=> location.reload(), 1100);
+    }catch(err){
+      showToast("تعذّر قراءة الملف، تأكد أنه نسخة احتياطية صحيحة.");
+    }
+  };
+  reader.readAsText(file);
+});
+document.getElementById("resetAllBtn").addEventListener("click", ()=>{
+  if(confirm("سيتم حذف كل تقدمك، مفضلاتك، وجدولك نهائياً. هل أنت متأكد؟")){
+    ALL_LS_KEYS.forEach(k=> localStorage.removeItem(k));
+    location.reload();
+  }
+});
+
+/* ========================= SCROLL PROGRESS + BACK TO TOP ========================= */
+const scrollProgressFill = document.getElementById("scrollProgressFill");
+const toTopBtn = document.getElementById("toTopBtn");
+window.addEventListener("scroll", ()=>{
+  const doc = document.documentElement;
+  const scrollTop = doc.scrollTop || document.body.scrollTop;
+  const scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+  const pct = scrollHeight>0 ? (scrollTop/scrollHeight)*100 : 0;
+  scrollProgressFill.style.width = pct+"%";
+  toTopBtn.classList.toggle("show", scrollTop>500);
+});
+toTopBtn.addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
 
 /* ========================= SPLASH / WELCOME SCREEN ========================= */
 (function initSplash(){
@@ -937,6 +1444,9 @@ function showToast(msg){
 
 /* ========================= INIT ========================= */
 refreshWatchedBadges();
+renderFavorites();
+applyTheme(localStorage.getItem(LS_THEME) || "gold");
+applyReduceMotion(localStorage.getItem(LS_REDUCE_MOTION) === "1");
 const existingSchedule = getSchedule();
 if(existingSchedule){
   document.getElementById("my-schedule").style.display = "block";
