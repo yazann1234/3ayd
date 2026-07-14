@@ -481,6 +481,134 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   .burger{display:flex;}
   .stat{padding:16px 20px;}
 }
+
+/* ========================================================= */
+/* ===================  XP / LEVEL SYSTEM  ==================== */
+/* ========================================================= */
+.nav-xp-badge{
+  display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:6px 12px 6px 6px;cursor:pointer;transition:all .2s ease;
+}
+.nav-xp-badge:hover{background:var(--surface-2);transform:translateY(-1px);}
+.nav-xp-level-chip{
+  width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:.78rem;color:#1a1200;flex:0 0 auto;
+}
+.nav-xp-text{display:flex;flex-direction:column;line-height:1.15;}
+.nav-xp-title{font-size:.72rem;font-weight:800;color:var(--gold-2);}
+.nav-xp-num{font-size:.66rem;color:var(--text-dim-2);}
+@media (max-width:1050px){ .nav-xp-text{display:none;} }
+
+.xp-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:20px;padding:26px;grid-column:1/-1;}
+.xp-card-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px;}
+.xp-level-badge{display:flex;align-items:center;gap:14px;}
+.xp-level-circle{
+  width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 10px 26px rgba(232,181,77,0.3);
+}
+.xp-level-circle strong{font-family:'Cairo',sans-serif;font-weight:900;font-size:1.3rem;color:#1a1200;line-height:1;}
+.xp-level-circle span{font-size:.55rem;color:#3a2a05;font-weight:800;}
+.xp-level-info strong{font-family:'Cairo',sans-serif;font-size:1.15rem;font-weight:800;display:block;}
+.xp-level-info span{font-size:.82rem;color:var(--text-dim);}
+.xp-total-num{font-family:'Cairo',sans-serif;font-weight:900;font-size:1.4rem;color:var(--gold-2);}
+.xp-total-num small{font-size:.7rem;color:var(--text-dim-2);font-weight:600;}
+.xp-bar-track{height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden;position:relative;}
+.xp-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .8s cubic-bezier(.2,.8,.2,1);position:relative;}
+.xp-bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+  width:40%;animation:xpShine 2.2s ease-in-out infinite;}
+@keyframes xpShine{0%{transform:translateX(-120%);}100%{transform:translateX(340%);}}
+.xp-bar-caption{display:flex;justify-content:space-between;font-size:.76rem;color:var(--text-dim-2);margin-top:8px;}
+
+/* level-up toast overlay */
+.levelup-overlay{position:fixed;inset:0;z-index:650;display:none;align-items:center;justify-content:center;
+  background:rgba(5,8,16,0.85);backdrop-filter:blur(8px);padding:5vw;}
+.levelup-overlay.open{display:flex;}
+.levelup-card{max-width:420px;text-align:center;background:var(--surface);border:1px solid var(--gold);border-radius:24px;
+  padding:44px 32px;box-shadow:0 24px 70px rgba(232,181,77,0.25);animation:congratsPop .5s cubic-bezier(.2,1.4,.4,1);}
+.levelup-emoji{font-size:3.4rem;margin-bottom:10px;}
+.levelup-card h2{font-family:'Cairo',sans-serif;font-size:1.4rem;font-weight:900;color:var(--gold-2);margin-bottom:8px;}
+.levelup-card p{color:var(--text-dim);font-size:.92rem;margin-bottom:22px;}
+
+/* ========================================================= */
+/* ===================  ADVENTURE MAP  ===================== */
+/* ========================================================= */
+.map-wrap{max-width:1100px;margin:0 auto;position:relative;}
+.map-svg-wrap{background:var(--surface);border:1px solid var(--border-soft);border-radius:24px;padding:20px 10px 34px;overflow:hidden;}
+.map-svg-wrap svg{width:100%;height:auto;display:block;}
+.map-stop-label{font-family:'Cairo',sans-serif;font-size:11px;font-weight:800;}
+.map-stop-sub{font-size:9px;font-weight:700;}
+.map-legend{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:18px;font-size:.78rem;color:var(--text-dim);}
+.map-legend span{display:inline-flex;align-items:center;gap:6px;}
+.map-legend i{width:12px;height:12px;border-radius:50%;display:inline-block;}
+.map-tooltip{
+  position:absolute;pointer-events:none;background:var(--bg-2);border:1px solid var(--gold);border-radius:12px;
+  padding:10px 14px;font-size:.78rem;box-shadow:var(--shadow);opacity:0;transition:opacity .15s ease;z-index:5;white-space:nowrap;
+  transform:translate(-50%,-115%);
+}
+.map-tooltip.show{opacity:1;}
+.map-stop-group{cursor:pointer;}
+
+/* ========================================================= */
+/* ===================  FOCUS MODE  ========================= */
+/* ========================================================= */
+.focus-overlay{position:fixed;inset:0;z-index:700;display:none;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 800px 500px at 50% 0%, rgba(232,181,77,0.08), transparent 60%), rgba(4,7,14,0.97);
+  backdrop-filter:blur(10px);padding:5vw;text-align:center;}
+.focus-overlay.open{display:flex;}
+.focus-inner{max-width:420px;width:100%;}
+.focus-mode-label{font-size:.85rem;color:var(--gold-2);font-weight:800;letter-spacing:2px;margin-bottom:18px;}
+.focus-ring-wrap{position:relative;width:220px;height:220px;margin:0 auto 26px;}
+.focus-ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.focus-ring-wrap circle{fill:none;stroke-width:8;}
+.focus-ring-wrap .track{stroke:rgba(255,255,255,0.08);}
+.focus-ring-wrap .fill{stroke:url(#gradPath);stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.focus-time{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-size:2.6rem;font-weight:900;}
+.focus-quote{color:var(--text-dim);font-size:.92rem;min-height:44px;margin-bottom:22px;padding:0 10px;}
+.focus-controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.focus-stats{font-size:.8rem;color:var(--text-dim-2);}
+.focus-close{position:absolute;top:24px;left:24px;width:42px;height:42px;border-radius:50%;background:var(--surface);
+  color:var(--text);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.focus-close:hover{background:var(--rose);color:#2a0808;}
+
+/* ========================================================= */
+/* ===================  ACHIEVEMENTS  ======================== */
+/* ========================================================= */
+.ach-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;}
+.ach-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:18px;padding:20px;text-align:center;
+  transition:all .25s ease;position:relative;overflow:hidden;}
+.ach-card.locked{opacity:.45;filter:grayscale(.6);}
+.ach-card.unlocked{border-color:var(--gold);box-shadow:0 10px 26px rgba(232,181,77,0.14);}
+.ach-icon{font-size:2.2rem;margin-bottom:10px;}
+.ach-card strong{display:block;font-size:.92rem;font-weight:800;margin-bottom:4px;}
+.ach-card span{font-size:.74rem;color:var(--text-dim-2);}
+
+/* ========================================================= */
+/* ===================  SMART REVIEW  ======================== */
+/* ========================================================= */
+.rate-row{display:flex;gap:8px;justify-content:center;margin-top:14px;}
+.rate-btn{width:40px;height:40px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border-soft);
+  font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .2s ease;}
+.rate-btn:hover{transform:scale(1.12);}
+.rate-btn.active-green{background:rgba(45,212,191,0.18);border-color:var(--teal);}
+.rate-btn.active-yellow{background:rgba(232,181,77,0.18);border-color:var(--gold);}
+.rate-btn.active-red{background:rgba(236,111,111,0.18);border-color:var(--rose);}
+.review-list{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:10px;}
+.review-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--surface);
+  border:1px solid var(--border-soft);}
+.review-row.pri-red{border-color:rgba(236,111,111,0.4);}
+.review-row.pri-yellow{border-color:rgba(232,181,77,0.4);}
+.review-dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;}
+.review-dot.pri-red{background:var(--rose);}
+.review-dot.pri-yellow{background:var(--gold);}
+.review-row .rtitle{flex:1;font-size:.9rem;}
+
+/* ========================================================= */
+/* ===================  SHARE CARD  =========================== */
+/* ========================================================= */
+.share-card-wrap{max-width:420px;margin:0 auto;text-align:center;}
+#shareCanvas{width:100%;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
 </style>
 </head>
 <body>
@@ -516,6 +644,9 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
     <a href="#reading-lectures">الريدنق</a>
     <a href="#listening">الليسننق</a>
     <a href="#favorites">المفضلة ⭐</a>
+    <a href="#adventure-map">خريطة الرحلة 🗺️</a>
+    <a href="#achievements">الإنجازات 🏅</a>
+    <a href="#smart-review" id="nav-smart-review">المراجعة الذكية 🎯</a>
     <a href="#ai-schedule" class="hot">جدولي الذكي</a>
     <a href="#my-schedule" id="nav-my-schedule">جدولي 📋</a>
   </div>
@@ -525,10 +656,18 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
       <input type="text" id="searchInput" placeholder="ابحث عن محاضرة أو نموذج... ( / )">
       <span class="nav-search-count" id="searchCount"></span>
     </div>
+    <div class="nav-xp-badge" id="navXpBadge" title="مستواك الحالي">
+      <div class="nav-xp-level-chip" id="navLevelChip">1</div>
+      <div class="nav-xp-text">
+        <span class="nav-xp-title" id="navXpTitle">طالب علم</span>
+        <span class="nav-xp-num" id="navXpNum">0 XP</span>
+      </div>
+    </div>
     <div class="mini-ring" title="نسبة إنجازك الكلية">
       <svg width="34" height="34"><circle class="track" cx="17" cy="17" r="14"/><circle class="fill" id="miniRingFill" cx="17" cy="17" r="14" stroke-dasharray="88" stroke-dashoffset="88"/></svg>
       <span id="miniRingText">0%</span>
     </div>
+    <button class="icon-btn" id="focusBtn" title="جلسة تركيز">🎯</button>
     <button class="icon-btn" id="settingsBtn" title="الإعدادات">⚙</button>
     <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
   </div>
@@ -575,6 +714,17 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   </div>
 
   <div class="dash-grid reveal">
+    <div class="xp-card">
+      <div class="xp-card-top">
+        <div class="xp-level-badge">
+          <div class="xp-level-circle"><strong id="xpLevelNum">1</strong><span>مستوى</span></div>
+          <div class="xp-level-info"><strong id="xpLevelTitle">طالب علم</strong><span id="xpLevelSub">استمر لترتقي بالمستوى</span></div>
+        </div>
+        <div class="xp-total-num"><span id="xpTotalNum">0</span> <small>XP</small></div>
+      </div>
+      <div class="xp-bar-track"><div class="xp-bar-fill" id="xpBarFill" style="width:0%"></div></div>
+      <div class="xp-bar-caption"><span id="xpToNext">0 XP للمستوى القادم</span><span id="xpNextTitle"></span></div>
+    </div>
     <div class="dash-card dash-big">
       <div class="dash-ring-wrap">
         <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="52"/><circle class="fill" id="dashRingFill" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="327"/></svg>
@@ -584,6 +734,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
         <div><strong id="dashDoneCount">0</strong><span>فيديو مكتمل</span></div>
         <div><strong id="dashLeftCount">114</strong><span>فيديو متبقٍ</span></div>
         <div><strong id="dashHoursLeft">—</strong><span>ساعة متبقية تقريباً</span></div>
+        <div><strong id="dashFocusMinutes">0</strong><span>دقيقة تركيز مسجلة</span></div>
       </div>
     </div>
 
@@ -599,6 +750,51 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
       <div id="dashSectionBars"></div>
     </div>
   </div>
+
+  <div class="share-card-wrap reveal" style="margin-top:26px;">
+    <canvas id="shareCanvas" width="640" height="640"></canvas>
+    <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-primary sm" id="downloadShareBtn">⬇ تنزيل بطاقة إنجازك</button>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="adventure-map">
+  <div class="section-head reveal">
+    <span class="tag">🗺️ خريطة المغامرة</span>
+    <h2>رحلتك حول العالم نحو الإتقان</h2>
+    <p>كل محطة تحتاج مقداراً معيناً من نقاط الـ XP لتفتحها — لن تتقدم رحلتك إلا إذا حققت الخبرة الكافية. اجمع الـ XP من مشاهدة الفيديوهات وإكمال الأقسام والمذاكرة المتتالية.</p>
+  </div>
+  <div class="map-wrap reveal">
+    <div class="map-svg-wrap">
+      <svg viewBox="0 0 1000 260" id="mapSvg"></svg>
+    </div>
+    <div class="map-legend">
+      <span><i style="background:var(--teal)"></i> محطة مفتوحة</span>
+      <span><i style="background:var(--gold)"></i> محطتك الحالية</span>
+      <span><i style="background:#33405f"></i> محطة مقفلة 🔒</span>
+    </div>
+    <div class="map-tooltip" id="mapTooltip"></div>
+  </div>
+</section>
+
+<section class="section" id="achievements">
+  <div class="section-head reveal">
+    <span class="tag">🏅 حائط الإنجازات</span>
+    <h2>أوسمتك ونياشينك</h2>
+    <p>كل إنجاز تحققه هنا يبقى محفوظاً في حائطك — شاهد كم وسام جمعت حتى الآن.</p>
+  </div>
+  <div class="ach-grid reveal" id="achGrid"></div>
+</section>
+
+<section class="section alt" id="smart-review">
+  <div class="section-head reveal">
+    <span class="tag">🎯 المراجعة الذكية</span>
+    <h2>قائمة مراجعتك المرتبة</h2>
+    <p>بعد مشاهدة أي فيديو قيّم فهمك له 🟢🟡🔴 من نافذة المشاهدة، وستُبنى هنا قائمة تلقائية تبدأ بالأصعب دائماً.</p>
+  </div>
+  <div class="review-list reveal" id="reviewList"></div>
+  <p class="empty-state" id="reviewEmpty">لا توجد فيديوهات بحاجة لمراجعة بعد — قيّم الفيديوهات بعد مشاهدتها ليظهر هنا ما يحتاج تثبيتاً.</p>
 </section>
 
 <section class="section" id="grammar-lectures">
@@ -703,6 +899,14 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   <div class="modal-inner">
     <div class="modal-top"><h3 id="modalTitle"></h3><button class="modal-close" id="modalClose">×</button></div>
     <div class="iframe-wrap"><iframe id="modalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+    <div style="padding:14px 20px 20px;text-align:center;">
+      <div style="font-size:.82rem;color:var(--text-dim);margin-bottom:6px;">كيف كان فهمك لهذا الفيديو؟</div>
+      <div class="rate-row" id="modalRateRow">
+        <button class="rate-btn" data-rate="green" title="فاهم تماماً">🟢</button>
+        <button class="rate-btn" data-rate="yellow" title="أحتاج مراجعة">🟡</button>
+        <button class="rate-btn" data-rate="red" title="صعب وما فهمته">🔴</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -753,6 +957,32 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
     <button class="btn btn-danger sm" id="resetAllBtn">🗑 حذف كل شيء والبدء من جديد</button>
   </div>
 </aside>
+
+<div class="focus-overlay" id="focusOverlay">
+  <button class="focus-close" id="focusCloseBtn">×</button>
+  <div class="focus-inner">
+    <div class="focus-mode-label" id="focusModeLabel">وضع التركيز</div>
+    <div class="focus-ring-wrap">
+      <svg viewBox="0 0 220 220"><circle class="track" cx="110" cy="110" r="96"/><circle class="fill" id="focusRingFill" cx="110" cy="110" r="96" stroke-dasharray="603" stroke-dashoffset="603"/></svg>
+      <div class="focus-time" id="focusTimeText">25:00</div>
+    </div>
+    <div class="focus-quote" id="focusQuote">ركّز الآن — كل دقيقة تقربك من الإتقان.</div>
+    <div class="focus-controls">
+      <button class="btn btn-primary" id="focusStartBtn">ابدأ ▶</button>
+      <button class="btn btn-ghost" id="focusResetBtn">إعادة ↺</button>
+    </div>
+    <div class="focus-stats">مجموع دقائق التركيز: <strong id="focusTotalMin">0</strong> دقيقة</div>
+  </div>
+</div>
+
+<div class="levelup-overlay" id="levelupOverlay">
+  <div class="levelup-card">
+    <div class="levelup-emoji">✨</div>
+    <h2 id="levelupTitle">ارتقيت إلى مستوى جديد!</h2>
+    <p id="levelupSub"></p>
+    <button class="btn btn-primary" id="levelupCloseBtn">أحسنت، أكمل ✦</button>
+  </div>
+</div>
 
 <div class="congrats-overlay" id="congratsOverlay">
   <div class="congrats-card">
@@ -840,7 +1070,11 @@ const LS_THEME = "itqan_theme_v1";
 const LS_REDUCE_MOTION = "itqan_reduce_motion_v1";
 const LS_STREAK_DATES = "itqan_streak_dates_v1";
 const LS_BEST_STREAK = "itqan_best_streak_v1";
-const ALL_LS_KEYS = [LS_CHECKED, LS_SCHEDULE, LS_OPEN_DAYS, LS_FAVS, LS_THEME, LS_REDUCE_MOTION, LS_STREAK_DATES, LS_BEST_STREAK];
+const LS_RATINGS = "itqan_ratings_v1";
+const LS_FOCUS_MINUTES = "itqan_focus_minutes_v1";
+const LS_LAST_LEVEL = "itqan_last_level_v1";
+const LS_UNLOCKED_ACH = "itqan_unlocked_ach_v1";
+const ALL_LS_KEYS = [LS_CHECKED, LS_SCHEDULE, LS_OPEN_DAYS, LS_FAVS, LS_THEME, LS_REDUCE_MOTION, LS_STREAK_DATES, LS_BEST_STREAK, LS_RATINGS, LS_FOCUS_MINUTES, LS_LAST_LEVEL, LS_UNLOCKED_ACH];
 
 function getChecked(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_CHECKED)||"[]")); }catch(e){ return new Set(); } }
 function saveChecked(set){ localStorage.setItem(LS_CHECKED, JSON.stringify([...set])); }
@@ -852,9 +1086,16 @@ function getFavs(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_FAVS)
 function saveFavs(set){ localStorage.setItem(LS_FAVS, JSON.stringify([...set])); }
 function getStreakDates(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_STREAK_DATES)||"[]")); }catch(e){ return new Set(); } }
 function saveStreakDates(set){ localStorage.setItem(LS_STREAK_DATES, JSON.stringify([...set])); }
+function getRatings(){ try{ return JSON.parse(localStorage.getItem(LS_RATINGS)||"{}"); }catch(e){ return {}; } }
+function saveRatings(obj){ localStorage.setItem(LS_RATINGS, JSON.stringify(obj)); }
+function getFocusMinutes(){ return parseInt(localStorage.getItem(LS_FOCUS_MINUTES)||"0",10); }
+function saveFocusMinutes(n){ localStorage.setItem(LS_FOCUS_MINUTES, String(n)); }
+function getUnlockedAch(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_UNLOCKED_ACH)||"[]")); }catch(e){ return new Set(); } }
+function saveUnlockedAch(set){ localStorage.setItem(LS_UNLOCKED_ACH, JSON.stringify([...set])); }
 
 let checkedSet = getChecked();
 let favSet = getFavs();
+let ratings = getRatings();
 
 /* ========================= RENDER MAIN GRIDS ========================= */
 function escAttr(str){
@@ -897,17 +1138,44 @@ function refreshWatchedBadges(){
 
 /* ========================= MODAL ========================= */
 const modal = document.getElementById("videoModal");
+let currentModalVideoId = null;
+function findVideoIdByYt(yt){
+  const v = ALL_VIDEOS.find(v=>v.yt===yt);
+  return v ? v.id : null;
+}
+function refreshRateRow(){
+  const row = document.getElementById("modalRateRow");
+  const current = currentModalVideoId ? ratings[currentModalVideoId] : null;
+  row.querySelectorAll(".rate-btn").forEach(b=>{
+    b.classList.remove("active-green","active-yellow","active-red");
+    if(b.getAttribute("data-rate")===current) b.classList.add("active-"+current);
+  });
+  row.style.display = currentModalVideoId ? "flex" : "none";
+}
 function openModal(yt, title){
   document.getElementById("modalIframe").src = "https://www.youtube.com/embed/"+yt+"?autoplay=1";
   document.getElementById("modalTitle").textContent = title;
+  currentModalVideoId = findVideoIdByYt(yt);
+  refreshRateRow();
   modal.classList.add("open");
 }
 function closeModal(){
   modal.classList.remove("open");
   document.getElementById("modalIframe").src = "";
+  currentModalVideoId = null;
 }
 document.getElementById("modalClose").addEventListener("click", closeModal);
 modal.addEventListener("click", e=>{ if(e.target===modal) closeModal(); });
+document.getElementById("modalRateRow").addEventListener("click", (e)=>{
+  const btn = e.target.closest(".rate-btn");
+  if(!btn || !currentModalVideoId) return;
+  const rate = btn.getAttribute("data-rate");
+  if(ratings[currentModalVideoId]===rate){ delete ratings[currentModalVideoId]; }
+  else { ratings[currentModalVideoId] = rate; }
+  saveRatings(ratings);
+  refreshRateRow();
+  renderSmartReview();
+});
 
 /* delegated click handling for every "play" trigger on the page (cards + schedule rows),
    works even after sections are re-rendered dynamically */
@@ -982,8 +1250,11 @@ function updateProgressUI(){
   ring.style.strokeDashoffset = circumference - circumference*pct;
   document.getElementById("miniRingText").textContent = pctInt+"%";
   renderDashboard();
+  updateXPUI();
+  renderAdventureMap();
+  renderAchievements();
+  renderSmartReview();
 }
-updateProgressUI();
 
 /* ========================= SCHEDULE GENERATION ========================= */
 function buildSchedule(days){
@@ -1294,6 +1565,388 @@ function renderDashboard(){
   }
 }
 
+/* ========================= XP & LEVEL SYSTEM ========================= */
+const XP_PER_VIDEO = 50;
+const XP_SECTION_BONUS = 500;
+const XP_DAY_BONUS = 100;
+const XP_STREAK_BONUS = 1000;
+
+const LEVEL_TITLES = [
+  {min:1,  title:"طالب علم"},
+  {min:5,  title:"مثابر"},
+  {min:10, title:"حافظ"},
+  {min:15, title:"متقن"},
+  {min:20, title:"نابغة"},
+  {min:25, title:"أستاذ"},
+  {min:30, title:"حكيم"},
+  {min:40, title:"معلم إتقان"}
+];
+function titleForLevel(level){
+  let t = LEVEL_TITLES[0].title;
+  for(const tier of LEVEL_TITLES){ if(level>=tier.min) t = tier.title; }
+  return t;
+}
+function xpForLevel(n){ return Math.round(50*(n-1)*(n-1)); }
+function levelFromXP(xp){ return Math.max(1, Math.floor(Math.sqrt(xp/50))+1); }
+
+function computeTotalXP(){
+  const realChecked = [...checkedSet].filter(id=>!String(id).startsWith("review-"));
+  let xp = realChecked.length * XP_PER_VIDEO;
+  SECTIONS.forEach(s=>{
+    if(s.data.length && s.data.every(v=>checkedSet.has(v.id))) xp += XP_SECTION_BONUS;
+  });
+  const schedule = getSchedule();
+  if(schedule){
+    const completeDays = schedule.plan.filter(dayIsComplete).length;
+    xp += completeDays * XP_DAY_BONUS;
+  }
+  const best = parseInt(localStorage.getItem(LS_BEST_STREAK)||"0",10);
+  xp += Math.floor(best/7) * XP_STREAK_BONUS;
+  return xp;
+}
+
+function updateXPUI(){
+  const xp = computeTotalXP();
+  const level = levelFromXP(xp);
+  const title = titleForLevel(level);
+  const curFloor = xpForLevel(level);
+  const nextFloor = xpForLevel(level+1);
+  const span = Math.max(1, nextFloor-curFloor);
+  const frac = Math.min(1, (xp-curFloor)/span);
+
+  const levelNumEl = document.getElementById("xpLevelNum");
+  const levelTitleEl = document.getElementById("xpLevelTitle");
+  const totalNumEl = document.getElementById("xpTotalNum");
+  const barFillEl = document.getElementById("xpBarFill");
+  const toNextEl = document.getElementById("xpToNext");
+  const nextTitleEl = document.getElementById("xpNextTitle");
+  if(levelNumEl){
+    levelNumEl.textContent = level;
+    levelTitleEl.textContent = title;
+    totalNumEl.textContent = xp.toLocaleString("ar");
+    barFillEl.style.width = (frac*100)+"%";
+    const remaining = Math.max(0, nextFloor-xp);
+    toNextEl.textContent = remaining.toLocaleString("ar")+" XP للمستوى القادم";
+    const nextTitle = titleForLevel(level+1);
+    nextTitleEl.textContent = nextTitle!==title ? ("القادم: "+nextTitle) : "";
+  }
+  const navChip = document.getElementById("navLevelChip");
+  if(navChip){
+    navChip.textContent = level;
+    document.getElementById("navXpTitle").textContent = title;
+    document.getElementById("navXpNum").textContent = xp.toLocaleString("ar")+" XP";
+  }
+
+  const storedLastLevel = localStorage.getItem(LS_LAST_LEVEL);
+  const lastLevel = parseInt(storedLastLevel||"1",10);
+  if(level>lastLevel){
+    localStorage.setItem(LS_LAST_LEVEL, String(level));
+    if(storedLastLevel!==null){
+      document.getElementById("levelupTitle").textContent = "ارتقيت إلى رتبة \""+title+"\"!";
+      document.getElementById("levelupSub").textContent = "وصلت الآن للمستوى "+level+" — أحسنت صنعاً أيها "+title+"!";
+      document.getElementById("levelupOverlay").classList.add("open");
+      fireConfetti(90, true);
+    }
+  } else if(level<lastLevel){
+    localStorage.setItem(LS_LAST_LEVEL, String(level));
+  }
+  drawShareCard(xp, level, title);
+}
+document.getElementById("levelupCloseBtn").addEventListener("click", ()=>{
+  document.getElementById("levelupOverlay").classList.remove("open");
+});
+
+/* ========================= ADVENTURE MAP ========================= */
+const MAP_STOPS = [
+  {key:"riyadh",   emoji:"🕌", name:"الرياض",  sub:"البداية", frac:0.00},
+  {key:"dubai",    emoji:"🏙️", name:"دبي",     sub:"محطة أولى", frac:0.14},
+  {key:"cairo",    emoji:"🐫", name:"القاهرة", sub:"أرض القواعد", frac:0.28},
+  {key:"istanbul", emoji:"🕌", name:"إسطنبول", sub:"مضيق التقدم", frac:0.42},
+  {key:"london",   emoji:"🇬🇧", name:"لندن",    sub:"عاصمة الريدنق", frac:0.56},
+  {key:"paris",    emoji:"🗼", name:"باريس",   sub:"برج الاستماع", frac:0.70},
+  {key:"madrid",   emoji:"🇪🇸", name:"إسبانيا", sub:"مراجعة شاملة", frac:0.84},
+  {key:"tokyo",    emoji:"🗾", name:"طوكيو",   sub:"قمة الإتقان 🏆", frac:1.00}
+];
+function xpForMapFrac(frac){
+  // total xp target: rough max achievable estimate (all videos + section + day + streak bonuses)
+  const maxVideoXP = ALL_VIDEOS.length * XP_PER_VIDEO;
+  const maxBonusXP = SECTIONS.length * XP_SECTION_BONUS + XP_STREAK_BONUS*3;
+  const maxXP = maxVideoXP + maxBonusXP;
+  return Math.round(maxXP * frac);
+}
+function renderAdventureMap(){
+  const svg = document.getElementById("mapSvg");
+  if(!svg) return;
+  const xp = computeTotalXP();
+  const W = 1000, Y = 150;
+  const marginX = 60;
+  const usableW = W - marginX*2;
+
+  let pathD = "M "+marginX+" "+Y;
+  MAP_STOPS.forEach((s,i)=>{
+    if(i===0) return;
+    const x = marginX + usableW*s.frac;
+    const wob = (i%2===0) ? -34 : 34;
+    pathD += " Q "+(marginX+usableW*(MAP_STOPS[i-1].frac+s.frac)/2)+" "+(Y+wob)+" "+x+" "+Y;
+  });
+
+  // determine furthest unlocked stop (progress can't skip ahead of XP)
+  let unlockedIdx = 0;
+  MAP_STOPS.forEach((s,i)=>{ if(xp >= xpForMapFrac(s.frac)) unlockedIdx = i; });
+
+  let svgHtml = `<path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" stroke-linecap="round"/>`;
+  // progress portion of path (approximate via stop-by-stop unlocked coloring)
+  const progFrac = Math.min(1, unlockedIdx / (MAP_STOPS.length-1)) +
+    (unlockedIdx<MAP_STOPS.length-1 ? Math.min(1,(xp-xpForMapFrac(MAP_STOPS[unlockedIdx].frac))/Math.max(1,xpForMapFrac(MAP_STOPS[unlockedIdx+1].frac)-xpForMapFrac(MAP_STOPS[unlockedIdx].frac)))/(MAP_STOPS.length-1) : 0);
+  svgHtml += `<path d="${pathD}" fill="none" stroke="url(#gradPath)" stroke-width="5" stroke-linecap="round"
+    stroke-dasharray="2000" stroke-dashoffset="${2000-2000*Math.min(1,progFrac)}" style="transition:stroke-dashoffset .8s ease"/>`;
+
+  MAP_STOPS.forEach((s,i)=>{
+    const x = marginX + usableW*s.frac;
+    const wob = i===0 ? 0 : ((i%2===0) ? -34 : 34);
+    const y = Y + wob*0.55;
+    const need = xpForMapFrac(s.frac);
+    const unlocked = i<=unlockedIdx;
+    const isCurrent = i===unlockedIdx;
+    const fill = isCurrent ? "var(--gold)" : (unlocked ? "var(--teal)" : "#243154");
+    const stroke = isCurrent ? "var(--gold-2)" : (unlocked ? "var(--teal)" : "rgba(255,255,255,0.12)");
+    svgHtml += `
+      <g class="map-stop-group" data-name="${s.name}" data-sub="${s.sub}" data-need="${need}" data-unlocked="${unlocked}" data-x="${x}" data-y="${y}">
+        <circle cx="${x}" cy="${y}" r="22" fill="${fill}" stroke="${stroke}" stroke-width="3" ${isCurrent?'style="filter:drop-shadow(0 0 8px rgba(232,181,77,0.7))"':''}/>
+        <text x="${x}" y="${y+7}" text-anchor="middle" font-size="20">${unlocked ? s.emoji : "🔒"}</text>
+        <text x="${x}" y="${y+40}" text-anchor="middle" class="map-stop-label" fill="${unlocked?'#eef2f9':'#5f6b8a'}">${s.name}</text>
+      </g>`;
+  });
+
+  svg.innerHTML = svgHtml;
+
+  const tooltip = document.getElementById("mapTooltip");
+  svg.querySelectorAll(".map-stop-group").forEach(g=>{
+    g.addEventListener("mouseenter", (e)=>{
+      const unlocked = g.getAttribute("data-unlocked")==="true";
+      const name = g.getAttribute("data-name");
+      const sub = g.getAttribute("data-sub");
+      const need = g.getAttribute("data-need");
+      tooltip.innerHTML = unlocked
+        ? `<strong>${name}</strong> — ${sub}`
+        : `<strong>${name}</strong> — مقفلة 🔒<br>تحتاج ${Number(need).toLocaleString("ar")} XP لفتحها`;
+      const rect = svg.getBoundingClientRect();
+      const wrapRect = tooltip.parentElement.getBoundingClientRect();
+      const px = rect.left - wrapRect.left + (Number(g.getAttribute("data-x"))/1000)*rect.width;
+      const py = rect.top - wrapRect.top + (Number(g.getAttribute("data-y"))/260)*rect.height;
+      tooltip.style.left = px+"px";
+      tooltip.style.top = py+"px";
+      tooltip.classList.add("show");
+    });
+    g.addEventListener("mouseleave", ()=> tooltip.classList.remove("show"));
+  });
+}
+
+/* ========================= ACHIEVEMENTS ========================= */
+function realDoneCount(){ return [...checkedSet].filter(id=>!String(id).startsWith("review-")).length; }
+const ACHIEVEMENTS = [
+  {key:"first-video", icon:"🥇", name:"أول فيديو مكتمل", desc:"أنهيت أول فيديو في رحلتك", test:()=>realDoneCount()>=1},
+  {key:"ten-videos",  icon:"🌟", name:"10 فيديوهات", desc:"أنجزت 10 فيديوهات تعليمية", test:()=>realDoneCount()>=10},
+  {key:"streak-7",    icon:"🔥", name:"سلسلة 7 أيام", desc:"حافظت على 7 أيام مذاكرة متتالية", test:()=>parseInt(localStorage.getItem(LS_BEST_STREAK)||"0",10)>=7},
+  {key:"hundred",     icon:"💯", name:"100 فيديو مكتمل", desc:"وصلت لإنجاز 100 فيديو", test:()=>realDoneCount()>=100},
+  {key:"section-done",icon:"🏆", name:"فاتح قسم كامل", desc:"أكملت أحد أقسام المنصة بالكامل", test:()=>SECTIONS.some(s=>s.data.length && s.data.every(v=>checkedSet.has(v.id)))},
+  {key:"halfway",     icon:"🗺️", name:"نصف الرحلة", desc:"تجاوزت 50% من إجمالي المنصة", test:()=>overallCompletion()>=0.5},
+  {key:"favorite",    icon:"⭐", name:"أول مفضلة", desc:"أضفت أول فيديو للمفضلة", test:()=>favSet.size>=1},
+  {key:"finisher",    icon:"👑", name:"منهي المنصة", desc:"أكملت كل فيديوهات المنصة", test:()=>overallCompletion()>=1}
+];
+function renderAchievements(){
+  const grid = document.getElementById("achGrid");
+  if(!grid) return;
+  const unlockedBefore = getUnlockedAch();
+  const unlockedNow = new Set();
+  grid.innerHTML = ACHIEVEMENTS.map(a=>{
+    const on = a.test();
+    if(on) unlockedNow.add(a.key);
+    return `<div class="ach-card ${on?'unlocked':'locked'}">
+      <div class="ach-icon">${a.icon}</div>
+      <strong>${a.name}</strong>
+      <span>${a.desc}</span>
+    </div>`;
+  }).join("");
+  const newlyUnlocked = [...unlockedNow].filter(k=>!unlockedBefore.has(k));
+  if(newlyUnlocked.length && unlockedBefore.size>0){
+    const a = ACHIEVEMENTS.find(x=>x.key===newlyUnlocked[0]);
+    if(a) showToast("🏅 وسام جديد: "+a.name+"!");
+  }
+  saveUnlockedAch(unlockedNow);
+}
+
+/* ========================= SMART REVIEW ========================= */
+function renderSmartReview(){
+  const list = document.getElementById("reviewList");
+  const empty = document.getElementById("reviewEmpty");
+  if(!list) return;
+  const items = Object.entries(ratings)
+    .filter(([id,r])=> (r==="red"||r==="yellow") && videoById[id])
+    .map(([id,r])=>({v:videoById[id], r}))
+    .sort((a,b)=> (a.r==="red"?0:1) - (b.r==="red"?0:1));
+  list.innerHTML = items.map(item=>{
+    const pri = item.r==="red" ? "pri-red" : "pri-yellow";
+    return `<div class="review-row ${pri}">
+      <span class="review-dot ${pri}"></span>
+      <span class="rtitle">${item.v.title}</span>
+      <span class="vsec" style="font-size:.72rem;color:var(--text-dim-2)">${item.v.section}</span>
+      <a href="javascript:void(0)" class="play-trigger" data-yt="${item.v.yt}" data-title="${escAttr(item.v.title)}">مشاهدة ▶</a>
+    </div>`;
+  }).join("");
+  empty.style.display = items.length ? "none" : "block";
+}
+
+/* ========================= FOCUS / POMODORO TIMER ========================= */
+const FOCUS_QUOTES = [
+  "التركيز التام لمدة قصيرة أفضل من مذاكرة مشتتة طويلة.",
+  "أنت لا تحتاج وقتاً أطول، بل تركيزاً أعمق.",
+  "كل دقيقة صامتة الآن هي درجة إضافية لاحقاً.",
+  "نفّس، ركّز، وابدأ — النتيجة تستحق.",
+  "أفضل نسخة منك تُبنى في هذه اللحظات الهادئة."
+];
+let focusState = { running:false, isBreak:false, secondsLeft:25*60, totalSeconds:25*60, timerId:null, elapsedThisSession:0 };
+function formatFocusTime(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+function updateFocusRing(){
+  const ring = document.getElementById("focusRingFill");
+  const circumference = 2*Math.PI*96;
+  ring.setAttribute("stroke-dasharray", circumference);
+  const frac = focusState.secondsLeft/focusState.totalSeconds;
+  ring.style.strokeDashoffset = circumference*frac;
+  document.getElementById("focusTimeText").textContent = formatFocusTime(focusState.secondsLeft);
+  document.getElementById("focusModeLabel").textContent = focusState.isBreak ? "وقت الراحة ☕" : "وضع التركيز 🎯";
+  document.getElementById("focusTotalMin").textContent = getFocusMinutes();
+}
+function focusTick(){
+  focusState.secondsLeft--;
+  focusState.elapsedThisSession++;
+  if(!focusState.isBreak && focusState.elapsedThisSession>0 && focusState.elapsedThisSession%60===0){
+    saveFocusMinutes(getFocusMinutes()+1);
+    const dashEl = document.getElementById("dashFocusMinutes");
+    if(dashEl) dashEl.textContent = getFocusMinutes();
+  }
+  if(focusState.elapsedThisSession>0 && focusState.elapsedThisSession%300===0){
+    document.getElementById("focusQuote").textContent = FOCUS_QUOTES[Math.floor(Math.random()*FOCUS_QUOTES.length)];
+  }
+  if(focusState.secondsLeft<=0){
+    clearInterval(focusState.timerId);
+    focusState.running = false;
+    if(!focusState.isBreak){
+      showToast("ركّزت "+Math.round(focusState.totalSeconds/60)+" دقيقة متواصلة — هذا هو سر المتفوقين! 🎯");
+      fireConfetti(40,false);
+      focusState.isBreak = true;
+      focusState.totalSeconds = 5*60;
+      focusState.secondsLeft = 5*60;
+    } else {
+      focusState.isBreak = false;
+      focusState.totalSeconds = 25*60;
+      focusState.secondsLeft = 25*60;
+    }
+    focusState.elapsedThisSession = 0;
+    document.getElementById("focusStartBtn").textContent = "ابدأ ▶";
+  }
+  updateFocusRing();
+}
+document.getElementById("focusBtn").addEventListener("click", ()=>{
+  document.getElementById("focusOverlay").classList.add("open");
+  updateFocusRing();
+});
+document.getElementById("focusCloseBtn").addEventListener("click", ()=>{
+  document.getElementById("focusOverlay").classList.remove("open");
+});
+document.getElementById("focusStartBtn").addEventListener("click", ()=>{
+  if(focusState.running){
+    clearInterval(focusState.timerId);
+    focusState.running = false;
+    document.getElementById("focusStartBtn").textContent = "استئناف ▶";
+  } else {
+    focusState.running = true;
+    document.getElementById("focusStartBtn").textContent = "إيقاف مؤقت ⏸";
+    focusState.timerId = setInterval(focusTick, 1000);
+  }
+});
+document.getElementById("focusResetBtn").addEventListener("click", ()=>{
+  clearInterval(focusState.timerId);
+  focusState.running = false;
+  focusState.isBreak = false;
+  focusState.totalSeconds = 25*60;
+  focusState.secondsLeft = 25*60;
+  focusState.elapsedThisSession = 0;
+  document.getElementById("focusStartBtn").textContent = "ابدأ ▶";
+  document.getElementById("focusQuote").textContent = FOCUS_QUOTES[0];
+  updateFocusRing();
+});
+
+/* ========================= SHARE CARD ========================= */
+function drawShareCard(xp, level, title){
+  const canvas = document.getElementById("shareCanvas");
+  if(!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const grad = ctx.createLinearGradient(0,0,W,H);
+  grad.addColorStop(0,"#141d33");
+  grad.addColorStop(1,"#0a0f1e");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle = "rgba(232,181,77,0.35)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(14,14,W-28,H-28);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#e8b54d";
+  ctx.font = "900 30px Cairo, sans-serif";
+  ctx.fillText("✦ إتقان ✦", W/2, 74);
+
+  ctx.fillStyle = "#eef2f9";
+  ctx.font = "900 52px Cairo, sans-serif";
+  ctx.fillText("المستوى "+level, W/2, 170);
+
+  ctx.fillStyle = "#f5cd7a";
+  ctx.font = "800 30px Cairo, sans-serif";
+  ctx.fillText(title, W/2, 216);
+
+  const pct = Math.round(overallCompletion()*100);
+  ctx.beginPath();
+  ctx.arc(W/2, 360, 110, -Math.PI/2, -Math.PI/2 + Math.PI*2*(pct/100));
+  ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(W/2, 360, 110, 0, Math.PI*2);
+  ctx.strokeStyle = "rgba(255,255,255,0.08)"; ctx.lineWidth = 18; ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(W/2, 360, 110, -Math.PI/2, -Math.PI/2 + Math.PI*2*(pct/100));
+  ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = 18; ctx.lineCap = "round"; ctx.stroke();
+
+  ctx.fillStyle = "#eef2f9";
+  ctx.font = "900 44px Cairo, sans-serif";
+  ctx.fillText(pct+"%", W/2, 372);
+  ctx.fillStyle = "#95a1c0";
+  ctx.font = "700 16px Tajawal, sans-serif";
+  ctx.fillText("من إجمالي المنصة", W/2, 400);
+
+  const best = parseInt(localStorage.getItem(LS_BEST_STREAK)||"0",10);
+  const current = computeStreak(getStreakDates());
+  ctx.fillStyle = "#eef2f9";
+  ctx.font = "800 22px Tajawal, sans-serif";
+  ctx.fillText("🔥 سلسلة "+current+" يوم  ·  أفضل سلسلة "+best+" يوم", W/2, 512);
+  ctx.font = "800 22px Tajawal, sans-serif";
+  ctx.fillText("⚡ "+xp.toLocaleString("ar")+" نقطة خبرة (XP)", W/2, 548);
+
+  ctx.fillStyle = "#5f6b8a";
+  ctx.font = "700 15px Tajawal, sans-serif";
+  ctx.fillText("منصة إتقان — رحلتك نحو التميز", W/2, 605);
+}
+document.getElementById("downloadShareBtn").addEventListener("click", ()=>{
+  const canvas = document.getElementById("shareCanvas");
+  const a = document.createElement("a");
+  a.download = "itqan-achievement-card.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+  showToast("تم تنزيل بطاقة إنجازك 🖼️");
+});
+
 /* ========================= CONFETTI ========================= */
 function fireConfetti(count, big){
   const layer = document.getElementById("confettiLayer");
@@ -1454,7 +2107,16 @@ if(existingSchedule){
   document.getElementById("daysInput").value = existingSchedule.days;
   renderMySchedule();
 }
+document.getElementById("focusQuote").textContent = FOCUS_QUOTES[0];
+document.getElementById("dashFocusMinutes").textContent = getFocusMinutes();
+updateProgressUI();
 observeReveals();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(()=>{
+    const xp = computeTotalXP();
+    drawShareCard(xp, levelFromXP(xp), titleForLevel(levelFromXP(xp)));
+  }).catch(()=>{});
+}
 </script>
 </body>
 </html>
