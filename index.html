@@ -353,11 +353,34 @@ nav.shrink{padding:8px 5vw;background:rgba(10,15,30,0.85);}
 #gen-error{color:var(--rose);font-size:.85rem;min-height:20px;margin-top:6px;}
 .gen-result-note{margin-top:22px;font-size:.9rem;color:var(--teal);display:none;}
 
+.exam-box{
+  max-width:640px;margin:0 auto 22px;background:var(--surface);border:1px solid var(--border-soft);
+  border-radius:20px;padding:24px 26px;text-align:right;
+}
+.exam-box strong{display:block;font-size:1rem;margin-bottom:10px;text-align:center;}
+.exam-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.exam-row input[type=date]{
+  padding:12px 14px;border-radius:10px;border:1px solid var(--border-soft);background:var(--bg-2);
+  color:var(--text);font-family:'Tajawal',sans-serif;font-size:.92rem;
+}
+.exam-row label.chk{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--text-dim);cursor:pointer;}
+.exam-suggestion{
+  text-align:center;font-size:.88rem;color:var(--teal);background:rgba(45,212,191,0.08);
+  border:1px solid rgba(45,212,191,0.25);border-radius:12px;padding:10px 14px;display:none;margin-top:8px;
+}
+.exam-suggestion button{margin-top:8px;background:var(--teal);color:#04241f;font-weight:800;padding:8px 16px;border-radius:8px;font-size:.8rem;}
+.exam-countdown-badge{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(236,111,111,0.1);color:var(--rose);
+  border:1px solid rgba(236,111,111,0.25);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;
+  margin-top:10px;
+}
+
 /* ---------- my schedule ---------- */
 .overall-bar-wrap{max-width:900px;margin:0 auto 40px;background:var(--surface);border:1px solid var(--border-soft);border-radius:16px;padding:20px 24px;}
-.overall-bar-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-dim);margin-bottom:10px;}
+.overall-bar-top{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-dim);margin-bottom:10px;flex-wrap:wrap;gap:6px;}
 .bar-track{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;}
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));border-radius:999px;transition:width .6s ease;}
+.schedule-meta-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--text-dim-2);margin-top:12px;padding-top:12px;border-top:1px dashed var(--border-soft);}
 
 .days-wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
 .day-card{
@@ -365,6 +388,7 @@ nav.shrink{padding:8px 5vw;background:rgba(10,15,30,0.85);}
   transition:border-color .3s ease, box-shadow .3s ease;
 }
 .day-card.complete{border-color:rgba(45,212,191,0.4);box-shadow:0 0 0 1px rgba(45,212,191,0.15);}
+.day-card.today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,181,77,0.25);}
 .day-head{display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;user-select:none;}
 .day-num{
   width:46px;height:46px;flex:0 0 auto;border-radius:12px;background:var(--surface-2);
@@ -374,6 +398,7 @@ nav.shrink{padding:8px 5vw;background:rgba(10,15,30,0.85);}
 .day-title{flex:1;}
 .day-title strong{font-weight:800;font-size:1.02rem;}
 .day-title small{display:block;color:var(--text-dim);font-size:.8rem;margin-top:2px;}
+.today-pill{display:inline-block;background:var(--gold);color:#1a1200;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-right:6px;}
 .day-check-icon{width:30px;height:30px;flex:0 0 auto;opacity:0;transform:scale(.5);transition:all .35s ease;}
 .day-card.complete .day-check-icon{opacity:1;transform:scale(1);}
 .day-check-icon svg{width:100%;height:100%;fill:var(--teal);}
@@ -422,6 +447,10 @@ nav.shrink{padding:8px 5vw;background:rgba(10,15,30,0.85);}
 .modal-close:hover{background:var(--rose);color:#2a0808;}
 .iframe-wrap{aspect-ratio:16/9;background:#000;}
 .iframe-wrap iframe{width:100%;height:100%;border:0;}
+.modal-ai-hint{padding:0 20px 16px;text-align:center;}
+.modal-ai-hint button{background:rgba(45,212,191,0.12);color:var(--teal);border:1px solid rgba(45,212,191,0.3);
+  padding:8px 16px;border-radius:10px;font-size:.82rem;font-weight:700;}
+.modal-ai-hint button:hover{background:rgba(45,212,191,0.22);}
 
 /* ---------- toast ---------- */
 #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(120%);z-index:300;
@@ -722,6 +751,58 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 /* ---------- SHARE CARD ---------- */
 .share-card-wrap{max-width:420px;margin:0 auto;text-align:center;}
 #shareCanvas{width:100%;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--border);}
+
+/* ---------- AI TUTOR ---------- */
+.ai-fab{
+  position:fixed;bottom:26px;right:26px;z-index:590;
+  display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--teal));
+  color:#0a1020;font-weight:900;padding:14px 20px;border-radius:999px;box-shadow:0 14px 34px rgba(45,212,191,0.3);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.ai-fab:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 20px 44px rgba(45,212,191,0.4);}
+.ai-fab .ai-fab-dot{width:9px;height:9px;border-radius:50%;background:#0a1020;animation:flamePulse 1.6s ease-in-out infinite;}
+@media (max-width:600px){ .ai-fab{padding:12px 16px;font-size:.85rem;bottom:18px;right:18px;} }
+
+.ai-panel-overlay{position:fixed;inset:0;z-index:800;background:rgba(5,8,16,0.6);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .3s ease;}
+.ai-panel-overlay.open{opacity:1;pointer-events:auto;}
+.ai-panel{
+  position:fixed;bottom:0;left:0;right:0;margin:0 auto;z-index:801;width:min(480px,100vw);max-height:82vh;
+  background:var(--bg-2);border:1px solid var(--border);border-bottom:none;
+  border-radius:24px 24px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,0.5);
+  display:flex;flex-direction:column;transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.9,.25,1);
+}
+@media (min-width:640px){ .ai-panel{left:auto;right:26px;bottom:26px;border-radius:24px;max-height:70vh;} }
+.ai-panel.open{transform:translateY(0);}
+.ai-panel-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border-soft);}
+.ai-panel-head .ai-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex:0 0 auto;}
+.ai-panel-head .ai-title{flex:1;}
+.ai-panel-head .ai-title strong{display:block;font-size:.95rem;}
+.ai-panel-head .ai-title span{font-size:.74rem;color:var(--text-dim-2);}
+.ai-context-chip{
+  margin:0 20px;padding:8px 12px;border-radius:10px;background:rgba(232,181,77,0.08);border:1px solid var(--border);
+  font-size:.76rem;color:var(--gold-2);display:none;align-items:center;gap:6px;
+}
+.ai-context-chip.show{display:flex;}
+.ai-msgs{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-height:180px;}
+.ai-msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:.88rem;line-height:1.7;white-space:pre-wrap;}
+.ai-msg.user{align-self:flex-start;background:var(--surface-2);border:1px solid var(--border-soft);}
+.ai-msg.bot{align-self:flex-end;background:rgba(45,212,191,0.1);border:1px solid rgba(45,212,191,0.25);}
+.ai-msg.typing{align-self:flex-end;color:var(--text-dim-2);font-style:italic;}
+.ai-input-row{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--border-soft);}
+.ai-input-row input{flex:1;background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;
+  padding:12px 14px;color:var(--text);font-family:inherit;font-size:.9rem;}
+.ai-input-row input:focus{outline:none;border-color:var(--gold);}
+.ai-input-row button{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1200;border-radius:12px;
+  padding:0 18px;font-weight:800;}
+.ai-suggest-row{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 10px;}
+.ai-suggest-row button{font-size:.72rem;padding:6px 10px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--border-soft);color:var(--text-dim);}
+.ai-suggest-row button:hover{border-color:var(--gold);color:var(--gold-2);}
+.ai-panel-close{width:32px;height:32px;border-radius:50%;background:var(--surface);color:var(--text);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.ai-panel-close:hover{background:var(--rose);color:#2a0808;}
 </style>
 </head>
 <body>
@@ -798,7 +879,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 <header class="hero" id="home">
   <div class="eyebrow hero-in" style="animation-delay:.1s">✦ منصتك الذكية للتحضير الشامل — Grammar · Reading · Listening</div>
   <h1 class="hero-in" style="animation-delay:.22s">رحلتك نحو الإتقان<br>تبدأ من هنا</h1>
-  <p class="lead hero-in" style="animation-delay:.36s">كل محاضرات القواعد والريدنق والليسننق، وحلول النماذج، في مكان واحد أنيق ومنظم — مع مساعد ذكي يبني لك خطة مذاكرة يومية بعدد الأيام التي تحددها، ويتابع إنجازك يوماً بيوم.</p>
+  <p class="lead hero-in" style="animation-delay:.36s">كل محاضرات القواعد والريدنق والليسننق، وحلول النماذج، في مكان واحد أنيق ومنظم — مع مساعد ذكي يبني لك خطة مذاكرة يومية بعدد الأيام التي تحددها، ويتابع إنجازك يوماً بيوم، ويرد على كل أسئلتك مباشرة.</p>
   <div class="hero-ctas hero-in" style="animation-delay:.5s">
     <a class="btn btn-primary" href="#grammar-lectures">ابدأ المذاكرة الآن</a>
     <a class="btn btn-ghost" href="#ai-schedule">أنشئ جدولي الذكي 🧠</a>
@@ -811,6 +892,8 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
     <div class="stat"><div class="stat-num">91</div><div class="stat-label">نموذج محلول</div></div>
     <div class="stat"><div class="stat-num" id="statProgress">0%</div><div class="stat-label">إنجازك حتى الآن</div></div>
   </div>
+
+  <div id="heroExamCountdown"></div>
 
   <div class="journey reveal">
     <svg viewBox="0 0 800 120" id="journeySvg">
@@ -982,12 +1065,22 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   <div class="section-head reveal">
     <span class="tag">🧠 المساعد الذكي</span>
     <h2>أنشئ جدول مذاكرتك الشخصي</h2>
-    <p>حدد عدد الأيام المتبقية لديك، وسيقوم المساعد بتوزيع الفيديوهات الـ114 عليها تلقائياً بالترتيب الصحيح مع مراجعة، وينشئ لك قسم "جدولي" لمتابعة إنجازك يوماً بيوم.</p>
+    <p>حدد موعد اختبارك إن كان معروفاً، أو عدد الأيام المتبقية لديك مباشرة، وسيقوم المساعد بتوزيع الفيديوهات الـ114 عليها تلقائياً — قسم كامل ثم مراجعاته، ثم القسم التالي — مع مراعاة ترتيب صحيح لا تتشتت فيه، وينشئ لك قسم "جدولي" لمتابعة إنجازك يوماً بيوم بتواريخ فعلية.</p>
   </div>
+
+  <div class="exam-box reveal" id="examBox">
+    <strong>📅 متى موعد اختبارك؟</strong>
+    <div class="exam-row">
+      <input type="date" id="examDateInput">
+      <label class="chk"><input type="checkbox" id="noExamYet"> لسه ما حجزت موعد الاختبار</label>
+    </div>
+    <div class="exam-suggestion" id="examSuggestion"></div>
+  </div>
+
   <div class="gen-box reveal">
     <div class="badge-ai">🧠 مجاني بالكامل — يعمل مباشرة في متصفحك</div>
     <h3>كم عدد الأيام المتبقية لك؟</h3>
-    <p>سنوزّع لك 114 فيديو بالتساوي والترتيب المنطقي على عدد الأيام الذي تحدده.</p>
+    <p>سنوزّع لك 114 فيديو بالتساوي والترتيب الصحيح على عدد الأيام الذي تحدده.</p>
     <div class="gen-controls">
       <input type="number" id="daysInput" min="3" max="180" placeholder="مثال: 20" value="20">
       <button class="btn btn-primary" id="genBtn">أنشئ جدولي الآن ✨</button>
@@ -1007,6 +1100,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   <div class="overall-bar-wrap reveal">
     <div class="overall-bar-top"><span>تقدمك الكلي في الجدول</span><span id="overallPercentText">0%</span></div>
     <div class="bar-track"><div class="bar-fill" id="overallBarFill" style="width:0%"></div></div>
+    <div class="schedule-meta-row" id="scheduleMetaRow"></div>
   </div>
   <div class="days-wrap" id="daysWrap"></div>
   <div class="reset-row"><button id="resetScheduleBtn">حذف الجدول الحالي وإنشاء جدول جديد</button></div>
@@ -1020,7 +1114,8 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   <div class="modal-inner">
     <div class="modal-top"><h3 id="modalTitle"></h3><button class="modal-close" id="modalClose">×</button></div>
     <div class="iframe-wrap"><iframe id="modalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
-    <div style="padding:14px 20px 20px;text-align:center;">
+    <div class="modal-ai-hint"><button id="modalAskAiBtn">🤖 اسأل مساعدك الذكي عن هذا الفيديو</button></div>
+    <div style="padding:0px 20px 20px;text-align:center;">
       <div style="font-size:.82rem;color:var(--text-dim);margin-bottom:6px;">كيف كان فهمك لهذا الفيديو؟</div>
       <div class="rate-row" id="modalRateRow">
         <button class="rate-btn" data-rate="green" title="فاهم تماماً">🟢</button>
@@ -1036,6 +1131,29 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
 <div class="confetti-layer" id="confettiLayer"></div>
 
 <button class="to-top" id="toTopBtn" title="العودة للأعلى">↑</button>
+
+<!-- AI Tutor Floating Button + Panel -->
+<button class="ai-fab" id="aiFabBtn"><span class="ai-fab-dot"></span> 🤖 اسأل مساعدك الذكي</button>
+<div class="ai-panel-overlay" id="aiPanelOverlay"></div>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-panel-head">
+    <div class="ai-avatar">🤖</div>
+    <div class="ai-title"><strong>مساعد إتقان الذكي</strong><span>متخصص بالـ Grammar وReading وListening</span></div>
+    <button class="ai-panel-close" id="aiPanelCloseBtn">×</button>
+  </div>
+  <div class="ai-context-chip" id="aiContextChip"></div>
+  <div class="ai-suggest-row" id="aiSuggestRow">
+    <button data-q="اشرح لي الفيديو اللي كنت أشاهده بشكل مبسط">اشرح الفيديو الحالي</button>
+    <button data-q="كم يوم باقي على اختباري وهل جدولي كافي؟">هل جدولي كافٍ؟</button>
+    <button data-q="أعطني نصيحة تحفزني أكمل مذاكرتي اليوم">حفزني 🔥</button>
+    <button data-q="وش الفرق بين استخدام present perfect و past simple؟">سؤال قواعد</button>
+  </div>
+  <div class="ai-msgs" id="aiMsgs"></div>
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="اكتب سؤالك هنا...">
+    <button id="aiSendBtn">إرسال</button>
+  </div>
+</div>
 
 <div class="settings-overlay" id="settingsOverlay"></div>
 <aside class="settings-drawer" id="settingsDrawer">
@@ -1114,6 +1232,7 @@ body.reduce-motion .reveal{opacity:1 !important;transform:none !important;}
   </div>
 </div>
 
+<script src="https://js.puter.com/v2/"></script>
 <script>
 /* ========================= DATA ========================= */
 const grammarLectures = [
@@ -1195,7 +1314,8 @@ const LS_RATINGS = "itqan_ratings_v1";
 const LS_FOCUS_MINUTES = "itqan_focus_minutes_v1";
 const LS_LAST_LEVEL = "itqan_last_level_v1";
 const LS_UNLOCKED_ACH = "itqan_unlocked_ach_v1";
-const ALL_LS_KEYS = [LS_CHECKED, LS_SCHEDULE, LS_OPEN_DAYS, LS_FAVS, LS_THEME, LS_REDUCE_MOTION, LS_STREAK_DATES, LS_BEST_STREAK, LS_RATINGS, LS_FOCUS_MINUTES, LS_LAST_LEVEL, LS_UNLOCKED_ACH];
+const LS_EXAM_DATE = "itqan_exam_date_v1";
+const ALL_LS_KEYS = [LS_CHECKED, LS_SCHEDULE, LS_OPEN_DAYS, LS_FAVS, LS_THEME, LS_REDUCE_MOTION, LS_STREAK_DATES, LS_BEST_STREAK, LS_RATINGS, LS_FOCUS_MINUTES, LS_LAST_LEVEL, LS_UNLOCKED_ACH, LS_EXAM_DATE];
 
 function getChecked(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_CHECKED)||"[]")); }catch(e){ return new Set(); } }
 function saveChecked(set){ localStorage.setItem(LS_CHECKED, JSON.stringify([...set])); }
@@ -1213,6 +1333,8 @@ function getFocusMinutes(){ return parseInt(localStorage.getItem(LS_FOCUS_MINUTE
 function saveFocusMinutes(n){ localStorage.setItem(LS_FOCUS_MINUTES, String(n)); }
 function getUnlockedAch(){ try{ return new Set(JSON.parse(localStorage.getItem(LS_UNLOCKED_ACH)||"[]")); }catch(e){ return new Set(); } }
 function saveUnlockedAch(set){ localStorage.setItem(LS_UNLOCKED_ACH, JSON.stringify([...set])); }
+function getExamDate(){ const v = localStorage.getItem(LS_EXAM_DATE); return v ? v : null; }
+function saveExamDate(v){ if(v) localStorage.setItem(LS_EXAM_DATE, v); else localStorage.removeItem(LS_EXAM_DATE); }
 
 let checkedSet = getChecked();
 let favSet = getFavs();
@@ -1260,6 +1382,8 @@ function refreshWatchedBadges(){
 /* ========================= MODAL ========================= */
 const modal = document.getElementById("videoModal");
 let currentModalVideoId = null;
+let currentModalTitle = null;
+let currentModalSection = null;
 function findVideoIdByYt(yt){
   const v = ALL_VIDEOS.find(v=>v.yt===yt);
   return v ? v.id : null;
@@ -1277,6 +1401,9 @@ function openModal(yt, title){
   document.getElementById("modalIframe").src = "https://www.youtube.com/embed/"+yt+"?autoplay=1";
   document.getElementById("modalTitle").textContent = title;
   currentModalVideoId = findVideoIdByYt(yt);
+  currentModalTitle = title;
+  const vObj = ALL_VIDEOS.find(v=>v.yt===yt);
+  currentModalSection = vObj ? vObj.section : null;
   refreshRateRow();
   modal.classList.add("open");
 }
@@ -1305,6 +1432,11 @@ document.addEventListener("click", (e)=>{
   const yt = trigger.getAttribute("data-yt");
   const title = trigger.getAttribute("data-title") || "";
   if(yt) openModal(yt, title);
+});
+
+document.getElementById("modalAskAiBtn").addEventListener("click", ()=>{
+  openAiPanel();
+  askAi("اشرح لي بالتفصيل عنوان الفيديو التالي وساعدني أفهم موضوعه: \""+(currentModalTitle||"")+"\" من قسم "+(currentModalSection||"")+".");
 });
 
 /* ========================= NAV ========================= */
@@ -1367,6 +1499,74 @@ function updateProgressUI(){
   renderAdventureMap();
   renderAchievements();
   renderSmartReview();
+  renderExamCountdown();
+}
+
+/* ========================= EXAM DATE & SMART SUGGESTIONS ========================= */
+function daysBetween(d1, d2){
+  const a = new Date(d1.getFullYear(), d1.getMonth(), d1.getDate());
+  const b = new Date(d2.getFullYear(), d2.getMonth(), d2.getDate());
+  return Math.round((b-a)/86400000);
+}
+function recommendedDaysNoExam(){
+  const left = ALL_VIDEOS.length - checkedSet.size;
+  const pace = Math.max(3, Math.ceil(left/5));
+  return Math.min(60, Math.max(14, pace));
+}
+function renderExamSuggestion(){
+  const box = document.getElementById("examSuggestion");
+  const noExam = document.getElementById("noExamYet").checked;
+  const dateVal = document.getElementById("examDateInput").value;
+  box.style.display = "none";
+  if(noExam){
+    const rec = recommendedDaysNoExam();
+    box.style.display = "block";
+    box.innerHTML = "بما أنك لسه ما حجزت اختبارك، ننصحك بجدول مريح من "+rec+" يوماً يعطيك وقتاً كافياً للفهم والمراجعة دون إرهاق.<br><button id='useSuggBtn'>استخدم "+rec+" يوماً</button>";
+    document.getElementById("useSuggBtn").addEventListener("click", ()=>{
+      document.getElementById("daysInput").value = rec;
+      showToast("تم اقتراح "+rec+" يوماً — عدّل الرقم إن أردت ثم اضغط أنشئ جدولي");
+    });
+  } else if(dateVal){
+    const today = new Date();
+    const examD = new Date(dateVal+"T00:00:00");
+    const remaining = daysBetween(today, examD);
+    box.style.display = "block";
+    if(remaining <= 0){
+      box.innerHTML = "⚠️ التاريخ الذي اخترته قد مضى أو هو اليوم — تأكد من التاريخ الصحيح.";
+    } else {
+      const suggested = Math.max(3, remaining - 1);
+      box.innerHTML = "باقي "+remaining+" يوماً على اختبارك — ننصحك بجدول "+suggested+" يوماً (يترك لك يوم مراجعة أخير قبل الاختبار).<br><button id='useSuggBtn'>استخدم "+suggested+" يوماً</button>";
+      document.getElementById("useSuggBtn").addEventListener("click", ()=>{
+        document.getElementById("daysInput").value = suggested;
+        showToast("تم ضبط الأيام حسب موعد اختبارك ✅");
+      });
+    }
+  }
+}
+document.getElementById("examDateInput").addEventListener("change", ()=>{
+  saveExamDate(document.getElementById("examDateInput").value || null);
+  if(document.getElementById("examDateInput").value) document.getElementById("noExamYet").checked = false;
+  renderExamSuggestion();
+  renderExamCountdown();
+});
+document.getElementById("noExamYet").addEventListener("change", (e)=>{
+  if(e.target.checked){
+    document.getElementById("examDateInput").value = "";
+    saveExamDate(null);
+  }
+  renderExamSuggestion();
+  renderExamCountdown();
+});
+function renderExamCountdown(){
+  const wrap = document.getElementById("heroExamCountdown");
+  const dateVal = getExamDate();
+  if(!dateVal){ wrap.innerHTML = ""; return; }
+  const today = new Date();
+  const examD = new Date(dateVal+"T00:00:00");
+  const remaining = daysBetween(today, examD);
+  if(remaining < 0){ wrap.innerHTML = ""; return; }
+  const label = remaining===0 ? "اختبارك اليوم! بالتوفيق 🌟" : ("باقي "+remaining+" يوماً على اختبارك ⏳");
+  wrap.innerHTML = `<div class="exam-countdown-badge reveal in">⏳ ${label}</div>`;
 }
 
 /* ========================= SCHEDULE GENERATION ========================= */
@@ -1393,7 +1593,7 @@ function buildSchedule(days){
   if(reviewDay){
     plan.push({dayIndex:workingDays+1, videoIds:[], isReview:true});
   }
-  return {days, generatedAt: Date.now(), plan};
+  return {days, generatedAt: Date.now(), startDate: dateKey(new Date()), plan};
 }
 
 document.getElementById("genBtn").addEventListener("click", ()=>{
@@ -1440,6 +1640,21 @@ function quoteForDay(dayIndex){
   return quoteMemo[dayIndex];
 }
 
+const ARABIC_WEEKDAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const ARABIC_MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function formatArabicDate(d){
+  return ARABIC_WEEKDAYS[d.getDay()]+" "+d.getDate()+" "+ARABIC_MONTHS[d.getMonth()];
+}
+function dateForDayIndex(schedule, dayIndex){
+  const start = schedule.startDate ? new Date(schedule.startDate+"T00:00:00") : new Date();
+  const d = new Date(start);
+  d.setDate(d.getDate() + (dayIndex-1));
+  return d;
+}
+function isTodayDate(d){
+  return dateKey(d) === dateKey(new Date());
+}
+
 function renderMySchedule(){
   const schedule = getSchedule();
   const wrap = document.getElementById("daysWrap");
@@ -1449,12 +1664,16 @@ function renderMySchedule(){
   wrap.innerHTML = schedule.plan.map(day=>{
     const complete = dayIsComplete(day);
     const isOpen = openDays.has(day.dayIndex);
+    const dayDate = dateForDayIndex(schedule, day.dayIndex);
+    const isToday = isTodayDate(dayDate) && !complete;
+    const dateLabel = formatArabicDate(dayDate);
+    const todayPill = isToday ? '<span class="today-pill">اليوم</span>' : '';
     if(day.isReview){
       return `
-      <div class="day-card review-day ${complete?'complete':''} ${isOpen?'open':''}" data-day="${day.dayIndex}">
+      <div class="day-card review-day ${complete?'complete':''} ${isOpen?'open':''} ${isToday?'today':''}" data-day="${day.dayIndex}">
         <div class="day-head" onclick="toggleDayOpen(${day.dayIndex})">
           <div class="day-num">${day.dayIndex}</div>
-          <div class="day-title"><strong>يوم المراجعة الشاملة</strong><small>راجع أي فيديوهات تحتاج تثبيتها قبل الاختبار</small></div>
+          <div class="day-title"><strong>${todayPill}يوم المراجعة الشاملة</strong><small>${dateLabel} — راجع أي فيديوهات تحتاج تثبيتها قبل الاختبار</small></div>
           <div class="day-check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg></div>
           <svg class="day-chevron" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
         </div>
@@ -1486,10 +1705,10 @@ function renderMySchedule(){
     }).join("");
     const pct = Math.round(dayProgressFrac(day)*100);
     return `
-    <div class="day-card ${complete?'complete':''} ${isOpen?'open':''}" data-day="${day.dayIndex}">
+    <div class="day-card ${complete?'complete':''} ${isOpen?'open':''} ${isToday?'today':''}" data-day="${day.dayIndex}">
       <div class="day-head" onclick="toggleDayOpen(${day.dayIndex})">
         <div class="day-num">${day.dayIndex}</div>
-        <div class="day-title"><strong>اليوم ${day.dayIndex}</strong><small>${day.videoIds.length} فيديو — ${pct}% مكتمل</small></div>
+        <div class="day-title"><strong>${todayPill}اليوم ${day.dayIndex}</strong><small>${dateLabel} — ${day.videoIds.length} فيديو — ${pct}% مكتمل</small></div>
         <div class="day-check-icon"><svg viewBox="0 0 24 24"><path d="M9 16.2l-3.5-3.5L4 14.2l5 5 11-11-1.5-1.5z"/></svg></div>
         <svg class="day-chevron" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
       </div>
@@ -1512,6 +1731,13 @@ function updateOverallScheduleBar(schedule){
   const pct = totalDays ? Math.round((completeDays/totalDays)*100) : 0;
   document.getElementById("overallPercentText").textContent = pct+"% ("+completeDays+" من "+totalDays+" يوم)";
   document.getElementById("overallBarFill").style.width = pct+"%";
+
+  const startDate = schedule.startDate ? new Date(schedule.startDate+"T00:00:00") : new Date();
+  const finishDate = dateForDayIndex(schedule, totalDays);
+  const metaEl = document.getElementById("scheduleMetaRow");
+  if(metaEl){
+    metaEl.innerHTML = `<span>📅 بداية الجدول: ${formatArabicDate(startDate)}</span><span>🏁 نهاية الجدول المتوقعة: ${formatArabicDate(finishDate)}</span>`;
+  }
 }
 
 window.toggleDayOpen = function(dayIndex){
@@ -1611,7 +1837,7 @@ searchInput.addEventListener("input", ()=>{
 });
 document.addEventListener("keydown", (e)=>{
   if(e.key==="/" && document.activeElement!==searchInput){ e.preventDefault(); searchInput.focus(); }
-  if(e.key==="Escape"){ closeModal(); closeSettings(); }
+  if(e.key==="Escape"){ closeModal(); closeSettings(); closeAiPanel(); }
 });
 
 /* ========================= STREAK ========================= */
@@ -2085,6 +2311,109 @@ document.getElementById("continueBtn").addEventListener("click", ()=>{
   openModal(next.yt, next.title);
 });
 
+/* ========================= AI TUTOR (free, via puter.js — no API key needed) ========================= */
+const aiFabBtn = document.getElementById("aiFabBtn");
+const aiPanel = document.getElementById("aiPanel");
+const aiPanelOverlay = document.getElementById("aiPanelOverlay");
+const aiMsgs = document.getElementById("aiMsgs");
+const aiInput = document.getElementById("aiInput");
+let aiChatHistory = [];
+
+function openAiPanel(){
+  aiPanel.classList.add("open");
+  aiPanelOverlay.classList.add("open");
+  updateAiContextChip();
+  if(!aiMsgs.children.length){
+    addAiMsg("bot", "أهلاً بك! أنا مساعدك الذكي في منصة إتقان 🤖\nاسألني أي سؤال في القواعد، الريدنق، أو الليسننق، أو استشرني في تنظيم جدولك ووقتك. إذا كنت تشاهد فيديو الآن، اضغط زر \"اسأل مساعدك الذكي عن هذا الفيديو\" داخل نافذة المشاهدة وسأساعدك بناءً عليه.");
+  }
+}
+function closeAiPanel(){
+  aiPanel.classList.remove("open");
+  aiPanelOverlay.classList.remove("open");
+}
+aiFabBtn.addEventListener("click", openAiPanel);
+document.getElementById("aiPanelCloseBtn").addEventListener("click", closeAiPanel);
+aiPanelOverlay.addEventListener("click", closeAiPanel);
+
+function updateAiContextChip(){
+  const chip = document.getElementById("aiContextChip");
+  if(currentModalVideoId && modal.classList.contains("open")){
+    chip.classList.add("show");
+    chip.innerHTML = "👁️ يشاهد الآن: "+(currentModalTitle||"")+" ("+(currentModalSection||"")+")";
+  } else {
+    chip.classList.remove("show");
+    chip.innerHTML = "";
+  }
+}
+
+function addAiMsg(role, text){
+  const div = document.createElement("div");
+  div.className = "ai-msg "+(role==="user"?"user":"bot");
+  div.textContent = text;
+  aiMsgs.appendChild(div);
+  aiMsgs.scrollTop = aiMsgs.scrollHeight;
+  return div;
+}
+
+function buildSystemContext(){
+  const schedule = getSchedule();
+  const examDate = getExamDate();
+  const pct = Math.round(overallCompletion()*100);
+  let ctx = "أنت مساعد ذكي متخصص داخل منصة تعليمية عربية اسمها \"إتقان\" تساعد طالباً يذاكر لاختبار Grammar وReading وListening (مثل اختبارات تحصيلي/قدرات لغوية). ";
+  ctx += "تحدث بالعربية دائماً وبأسلوب ودود ومحفز ومباشر، واعطِ إجابات عملية مختصرة عند الأسئلة البسيطة، وتفصيلية عند الحاجة. ";
+  ctx += "تقدم الطالب الحالي: "+pct+"% من إجمالي 114 فيديو. ";
+  if(examDate) ctx += "موعد اختباره: "+examDate+". ";
+  if(schedule) ctx += "لديه جدول مذاكرة من "+schedule.plan.length+" يوم بدأ بتاريخ "+schedule.startDate+". ";
+  if(currentModalTitle && modal.classList.contains("open")){
+    ctx += "الطالب يشاهد الآن فيديو بعنوان: \""+currentModalTitle+"\" ضمن قسم \""+currentModalSection+"\". لا تستطيع مشاهدة الفيديو فعلياً، لكن بناءً على العنوان والقسم اشرح له المفهوم المتوقع أن يتناوله بأسلوب تعليمي مبسط، ونبهه بلطف أنك تستنتج من العنوان لا من مشاهدة حقيقية للفيديو. ";
+  }
+  ctx += "إذا سألك عن جدوله أو موعد اختباره أجب بدقة بناءً على المعطيات أعلاه. كن مشجعاً دائماً ولا تثبط عزيمته.";
+  return ctx;
+}
+
+async function askAi(question){
+  addAiMsg("user", question);
+  const typingDiv = document.createElement("div");
+  typingDiv.className = "ai-msg typing";
+  typingDiv.textContent = "يكتب الآن...";
+  aiMsgs.appendChild(typingDiv);
+  aiMsgs.scrollTop = aiMsgs.scrollHeight;
+
+  const fullPrompt = buildSystemContext()+"\n\nسؤال الطالب: "+question;
+  try{
+    if(!window.puter || !window.puter.ai || !window.puter.ai.chat){
+      throw new Error("no-puter");
+    }
+    const response = await window.puter.ai.chat(fullPrompt);
+    let text = "";
+    if(typeof response === "string") text = response;
+    else if(response && response.message && response.message.content){
+      text = Array.isArray(response.message.content) ? response.message.content.map(c=>c.text||"").join("\n") : response.message.content;
+    } else if(response && response.text) text = response.text;
+    else text = String(response);
+    typingDiv.remove();
+    addAiMsg("bot", text || "عذراً، لم أستطع توليد إجابة الآن، حاول مرة أخرى.");
+  }catch(err){
+    typingDiv.remove();
+    addAiMsg("bot", "تعذر الوصول للمساعد الذكي حالياً (قد يكون بسبب الاتصال بالإنترنت). حاول مرة أخرى بعد قليل 🙏");
+  }
+}
+
+document.getElementById("aiSendBtn").addEventListener("click", ()=>{
+  const q = aiInput.value.trim();
+  if(!q) return;
+  aiInput.value = "";
+  askAi(q);
+});
+aiInput.addEventListener("keydown", (e)=>{
+  if(e.key==="Enter"){ document.getElementById("aiSendBtn").click(); }
+});
+document.getElementById("aiSuggestRow").addEventListener("click", (e)=>{
+  const btn = e.target.closest("button[data-q]");
+  if(!btn) return;
+  askAi(btn.getAttribute("data-q"));
+});
+
 /* ========================= SETTINGS DRAWER ========================= */
 const settingsDrawer = document.getElementById("settingsDrawer");
 const settingsOverlay = document.getElementById("settingsOverlay");
@@ -2230,8 +2559,15 @@ if(existingSchedule){
   document.getElementById("nav-my-schedule").classList.add("show");
   document.getElementById("genResultNote").style.display = "block";
   document.getElementById("daysInput").value = existingSchedule.days;
+  if(!existingSchedule.startDate){
+    existingSchedule.startDate = dateKey(new Date());
+    saveSchedule(existingSchedule);
+  }
   renderMySchedule();
 }
+const savedExamDate = getExamDate();
+if(savedExamDate){ document.getElementById("examDateInput").value = savedExamDate; }
+renderExamSuggestion();
 document.getElementById("focusQuote").textContent = FOCUS_QUOTES[0];
 document.getElementById("dashFocusMinutes").textContent = getFocusMinutes();
 updateProgressUI();
