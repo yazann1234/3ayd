@@ -907,13 +907,12 @@ function tryReorderCommand(question){
   const groupKeys = key.startsWith("grammar") ? ["grammarLectures","grammarModels"] : key.startsWith("reading") ? ["readingLectures","readingModels"] : ["listening"];
   let newOrder = SECTION_ORDER.filter(k=>!groupKeys.includes(k));
   if(wantsLast) newOrder = [...newOrder, ...groupKeys];
-  else newOrder = [...groupKeys, ...newOrder]; // default / "أول شي" / "قبل"
+  else newOrder = [...groupKeys, ...newOrder];
   SECTION_ORDER = newOrder;
   renderAllGrids(); refreshWatchedBadges();
   const schedule = getSchedule();
   if(schedule){
     const rebuilt = buildSchedule(schedule.days);
-    // keep completed days as-is for already checked videos, simplest: just rebuild fresh order going forward
     saveScheduleLocal(rebuilt);
     renderMySchedule();
   }
